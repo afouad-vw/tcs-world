@@ -152,7 +152,9 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stro
 .cb ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px;font-size:12.5px;line-height:1.45}
 .cb ul.ctp{display:none}.cb ul.ctp.on{display:grid}
 .ctp b{font-weight:500;color:var(--gold2)}
-.wcard .ctb{margin:4px 0 12px}
+.wcard .ctb{margin:4px 0 12px;flex-wrap:nowrap;overflow-x:auto;gap:3px;padding:3px;scrollbar-width:none}
+.wcard .ctb::-webkit-scrollbar{display:none}
+.wcard .ctb button{flex:1 0 auto;padding:5px 9px;font-size:11px;line-height:1.25}
 .wcard.min .ctb{display:none}
 .cb li{padding-left:18px;position:relative}
 .cb li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--gold2)}
@@ -397,6 +399,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--mute);fo
 .card .bdg span.off{background:rgba(246,239,229,.08);color:var(--mute)}
 .scr .tip{background:#f1e7d8;border-radius:14px;padding:10px 12px;font-size:12px;color:#5c4d3e;margin-bottom:10px}.scr .tip b{display:block;color:#2a221c;font-weight:600}
 @media(max-width:900px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.hhead .lay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.nnx{left:auto;right:max(2vw,16px);padding:4px 4px 4px 14px}
+@media(max-width:760px){.nnx{top:110px;right:12px;max-width:calc(100vw - 24px)}#place.nomad~.phint,.phint.nm{top:156px}}
+
+.cta.soon{cursor:default;opacity:.85}.cta.soon:hover{background:rgba(246,239,229,.1);color:var(--cream);transform:none}
+#world .pin.soon .lab small{color:var(--gold2)}
+@media(max-width:760px){.wcard .ctb button{padding:5px 7px;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -448,6 +457,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--mute);fo
 </div>
 <div class="secw" id="secw" style="display:none"><button id="secB" aria-haspopup="true" aria-expanded="false"><span id="secT"></span><i>▾</i></button><div class="secl" id="secL"></div></div>
 <button class="nbk hide" id="nbk"><span>←</span><b></b></button>
+<button class="nbk nnx hide" id="nnx"><b></b><span>→</span></button>
 <div class="phint" id="phint">Select a <span class="pd"></span> point for details · <span class="pa">→</span> to walk to another room</div>
 <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="pbg" id="pbg"></div>
  <div class="ppan" id="ppan"><div class="pimg"><i id="pI"></i></div><button class="px" id="pX" aria-label="Close">×</button><div class="pbody" id="pBody"></div></div></div>
@@ -774,18 +784,19 @@ const sv=k=>'<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>';
 let cur='land',PL=null,SI=0;
 const mob=()=>innerWidth<=760,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 function show(v){if(v!=='place')closeP();$$('.view').forEach(x=>x.classList.toggle('on',x.id===v));cur=v;$('#top').style.display=v==='land'?'none':'flex';
- $('#tworld').style.display=v==='world'?'none':'';$('#secw').style.display=v==='place'?'':'none';if(v!=='place')$('#nbk').classList.add('hide');$('#secw').classList.remove('open');
+ $('#tworld').style.display=v==='world'?'none':'';$('#secw').style.display=v==='place'?'':'none';if(v!=='place'){$('#nbk').classList.add('hide');$('#nnx').classList.add('hide')}$('#secw').classList.remove('open');
  if(v!=='world'){sel=-1;hideCard()}if(v==='world'){wPan(null,false);setTimeout(()=>$('#world').classList.add('ready'),300);stopTour();if(mob())setTimeout(startTour,900)}else stopTour();crumb()}
 function crumb(){const c=$('#crumb');if(cur==='world')c.innerHTML='<b>TCS World</b>';else if(cur==='hub')c.innerHTML='TCS World <span>›</span> <b>Digital hub</b>';else c.innerHTML=''}
 $('#enter').onclick=()=>show('world');$('#tworld').onclick=()=>show('world');$('#tlogo').onclick=()=>show('land');$('#thub').onclick=()=>openHub('app');
 
 /* ---------- world: pins, dock, place card ---------- */
-const WP=ORDER.map(k=>({k,n:P[k].n,s:P[k].s,x:P[k].pin[0],y:P[k].pin[1],img:P[k].sc[0].c,lead:P[k].lead,li:P[k].about.what.slice(0,3),st:P[k].sc.length+' rooms and settings to walk through',cta:'Enter '+P[k].n}))
+const SOON={uni:1};
+const WP=ORDER.map(k=>({k,soon:!!SOON[k],n:P[k].n,s:SOON[k]?'Coming soon':P[k].s,x:P[k].pin[0],y:P[k].pin[1],img:SOON[k]?'w_uni':P[k].sc[0].c,lead:P[k].lead,li:P[k].about.what.slice(0,3),st:SOON[k]?'Walk-through coming soon':P[k].sc.length+' rooms and settings to walk through',cta:'Enter '+P[k].n}))
  .concat([{k:'hub',n:'Digital hub',s:'App & Club · Portals · Control',x:.5,y:.555,img:'dg_pavilion',lead:'Two sides, one customer record: customers, students and businesses use the front, and the TCS team runs every place from one control system. Built on Roux, the group’s technology.',li:['TCS app & Club','Portals and Pro Tools','Control system'],st:'Built on Roux, step by step',cta:'Open the digital hub'}]);
-$('#pins').innerHTML=WP.map((p,i)=>'<div class="pin'+(p.x>.62?' left':'')+(p.k==='hub'?' hub':'')+'" data-i="'+i+'" style="left:'+p.x*100+'%;top:'+p.y*100+'%"><button class="pb" aria-label="'+p.n+'"><span class="dot"></span><span class="lab">'+p.n+'<small>'+p.s+'</small></span></button></div>').join('');
+$('#pins').innerHTML=WP.map((p,i)=>'<div class="pin'+(p.soon?' soon':'')+(p.x>.62?' left':'')+(p.k==='hub'?' hub':'')+'" data-i="'+i+'" style="left:'+p.x*100+'%;top:'+p.y*100+'%"><button class="pb" aria-label="'+p.n+'"><span class="dot"></span><span class="lab">'+p.n+'<small>'+p.s+'</small></span></button></div>').join('');
 $('#wdock').innerHTML=WP.map((p,i)=>'<button data-i="'+i+'"><i></i>'+p.n+'</button>').join('');
 const WPIN=$$('#pins .pin'),WDB=$$('#wdock button');
-const enterW=i=>{const p=WP[i];if(p.k==='hub')openHub('app');else openPlace(p.k)};
+const enterW=i=>{const p=WP[i];if(p.soon){sel=i;showCard(i);return}if(p.k==='hub')openHub('app');else openPlace(p.k)};
 WPIN.forEach((e,i)=>{const b=e.querySelector('.pb');
  b.onpointerenter=()=>{if(!mob()){hov=i;showCard(i)}};b.onpointerleave=()=>{if(!mob()){hov=-1;setTimeout(()=>{if(hov<0&&!cardHov&&sel<0)hideCard()},180)}};
  b.onclick=()=>{stopTour();if(mob()){sel=i;showCard(i)}else enterW(i)}});
@@ -796,8 +807,8 @@ const WC=$('#wcard');let sel=-1,hov=-1,cardHov=false;
 function showCard(i){const p=WP[i],T=PT[p.k];
  WC.innerHTML='<div class="tgs"><button class="tg" aria-label="Collapse or expand">–</button><button class="cx" aria-label="Close">×</button></div><div class="cimg" data-code="'+p.img+'"><span>'+p.s+'</span></div><div class="cb"><h3>'+p.n+'</h3><p>'+p.lead+'</p>'+
   '<div class="ctb">'+T.map((t,k)=>'<button data-i="'+k+'"'+(k?'':' class="on"')+'>'+t[0]+'</button>').join('')+'</div>'+T.map((t,k)=>'<ul class="ctp'+(k?'':' on')+'">'+t[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('')+
-  '<button class="cta" id="wgo">'+p.cta+' →</button></div>';
- paintAll(WC);$('#wgo').onclick=()=>enterW(i);
+  (p.soon?'<span class="cta gh soon" id="wgo">Walk-through coming soon</span>':'<button class="cta" id="wgo">'+p.cta+' →</button>')+'</div>';
+ paintAll(WC);if(!p.soon)$('#wgo').onclick=()=>enterW(i);
  WC.querySelector('.cx').onclick=()=>{sel=-1;hideCard()};WC.querySelector('.tg').onclick=e=>{const m=WC.classList.toggle('min');e.currentTarget.textContent=m?'+':'–'};
  $$('.ctb button',WC).forEach(b=>b.onclick=()=>{$$('.ctb button',WC).forEach(x=>x.classList.toggle('on',x===b));$$('.ctp',WC).forEach((u,k)=>u.classList.toggle('on',k===+b.dataset.i))});
  WC.classList.remove('min');WPIN.forEach((q,k)=>q.classList.toggle('on',k===i));WDB.forEach((b,k)=>b.classList.toggle('on',k===i));
@@ -837,7 +848,7 @@ function openPlace(k,i=0){PL=k;SI=-1;HIST=[];const p=P[k];
  if(capMin===null)capMin=mob();
  paintAll($('#place'));show('place');scene(i);
  const ph=$('#phint');ph.innerHTML=mob()?'Drag to look around · tap a <span class="pd"></span> point for details · <span class="pa">→</span> to walk to another room':'Select a <span class="pd"></span> point for details · <span class="pa">→</span> to walk to another room';
- ph.classList.remove('on');clearTimeout(ph.t);clearTimeout(ph.t0);ph.t0=setTimeout(()=>ph.classList.add('on'),mob()?1400:200);ph.t=setTimeout(()=>ph.classList.remove('on'),mob()?6400:4400)}
+ ph.classList.toggle('nm',k==='nomad');ph.classList.remove('on');clearTimeout(ph.t);clearTimeout(ph.t0);ph.t0=setTimeout(()=>ph.classList.add('on'),mob()?1400:200);ph.t=setTimeout(()=>ph.classList.remove('on'),mob()?6400:4400)}
 /* image cover box: where the photo actually sits on screen */
 let PX=0,PXT=0;
 function cover(){const st=$('#place'),W=st.clientWidth,H=st.clientHeight;let w,h;if(W/H>IMR){w=W;h=W/IMR}else{h=H;w=H*IMR}return{W,H,w,h,l:(W-w)/2,t:(H-h)/2}}
@@ -853,7 +864,7 @@ function panScene(){PX=PXT=0;sizeStage();$('#stage').style.transform=$('#hsl').s
  if(cur==='place'&&mob()&&Math.abs(PXT-PX)>.1){PX+=(PXT-PX)*.12;const tf='translate3d('+PX.toFixed(2)+'px,0,0)';$('#stage').style.transform=tf;$('#hsl').style.transform=tf}})(performance.now());
 function fitPins(){layPins(null);const r=placeCap();if(r)layPins([r[0]-10,r[1]-10,r[2]+10,r[3]+10])}
 function layPins(ex){const c=cover(),hl=$('#hsl');Object.assign(hl.style,{left:'0px',top:'0px',width:c.W+'px',height:c.H+'px'});
- const placed=[],m=14,top=mob()?112:(BK?116:74),bot=c.H-(mob()?70:104);
+ const placed=[],m=14,top=mob()?(PL==='nomad'?156:112):((BK||PL==='nomad')?116:74),bot=c.H-(mob()?70:104);
  $$('#hsl .pin').forEach(e=>{let x=c.l+(+e.dataset.x)*c.w,y=c.t+(+e.dataset.y)*c.h;const xmin=mob()?c.l:0,xmax=mob()?c.l+c.w:c.W;const off=x<xmin-40||x>xmax+40||y<top-40||y>bot+60;e.classList.toggle('off',off);if(off)return;
   e.classList.toggle('left',x>c.W*.64);e.classList.toggle('dn',y<260);e.style.left=x+'px';e.style.top=y+'px';
   const pb=e.querySelector('.pb'),lw=pb.offsetWidth,left=e.classList.contains('left');
@@ -867,7 +878,7 @@ function layPins(ex){const c=cover(),hl=$('#hsl');Object.assign(hl.style,{left:'
 function placeCap(){const cp=$('#cap');if(mob()){cp.style.left=cp.style.top='';return null}
  const W=innerWidth,H=innerHeight,cw=cp.offsetWidth,ch=cp.offsetHeight,m=Math.max(W*.03,20);
  const obs=$$('#hsl .pin:not(.off) .pb').map(b=>{const r=b.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]});
- [$('#lvl'),$('#nbk:not(.hide)')].forEach(e=>{if(e){const r=e.getBoundingClientRect();obs.push([r.left,r.top,r.right,r.bottom])}});
+ [$('#lvl'),$('#nbk:not(.hide)'),$('#nnx:not(.hide)')].forEach(e=>{if(e){const r=e.getBoundingClientRect();obs.push([r.left,r.top,r.right,r.bottom])}});
  const C=[{left:m,top:H-ch-80},{left:m,top:140},{left:W-cw-28,top:80},{left:m,top:(H-ch)/2},{left:W-cw-28,top:(H-ch)/2},{left:W-cw-28,top:H-ch-120}];
  let best=C[0],bo=1e15;C.forEach((p,j)=>{if(p.top<74)p.top=74;const r=[p.left-24,p.top-16,p.left+cw+24,p.top+ch+16];let o=j*.5;
   obs.forEach(q=>{const w=Math.min(r[2],q[2])-Math.max(r[0],q[0]),h=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(w>0&&h>0)o+=1e5+w*h});if(o<bo){bo=o;best=p}});
@@ -880,7 +891,8 @@ function scene(j){const p=P[PL],s=p.sc[j];SI=j;PX=0;
 /* the way back: the room you came from, or else the link that leads towards the entrance */
  BK=null;if(PL!=='nomad'&&s.go&&s.go.length){const ix=g=>p.sc.findIndex(x=>x.c===g.to),prev=HIST.length?p.sc[HIST[HIST.length-1]].c:null;
   BK=s.go.find(g=>g.to===prev)||s.go.filter(g=>ix(g)<j).sort((a,b)=>ix(a)-ix(b))[0]||null}
- const GO=(s.go||[]).filter(g=>g!==BK);
+ const nmN=p.sc.length,nmSkip=PL==='nomad'?[p.sc[(j-1+nmN)%nmN].c,p.sc[(j+1)%nmN].c]:[];
+ const GO=(s.go||[]).filter(g=>g!==BK&&!nmSkip.includes(g.to));
  const det=s.hs.map((h,k)=>'<button data-k="'+k+'">'+h.l+'</button>').join(''),nv=GO.map(g=>'<button class="go" data-to="'+g.to+'">'+g.l+'<span class="ar">→</span></button>').join('');
  $('#cap').innerHTML='<button class="tg ctg" aria-label="Collapse or expand">'+(capMin?'+':'–')+'</button><div class="ct">'+s.l+'</div><div class="kick">'+p.n+(s.fl?' · '+s.fl:'')+'</div><h2>'+s.t+'</h2><p>'+s.p+'</p>'+
   (nv?'<div class="exl">'+(PL==='nomad'?'Other experiences':'Go to')+'</div><div class="ex nx">'+nv+'</div>':'')+(det?'<div class="exl">Details</div><div class="ex">'+det+'</div>':'')+
@@ -892,6 +904,10 @@ function scene(j){const p=P[PL],s=p.sc[j];SI=j;PX=0;
  $$('#cap .ex button[data-k],#hsl .pin[data-k] .pb').forEach(b=>b.onclick=()=>openP(+b.closest('[data-k]').dataset.k));
  $$('#cap .ex button[data-to],#hsl .pin.go .pb').forEach(b=>b.onclick=()=>{const t=p.sc.findIndex(x=>x.c===b.closest('[data-to]').dataset.to);if(t>=0)go(t)});
  const nb=$('#nbk');if(BK){const t=p.sc.find(x=>x.c===BK.to);const bl=/^back/i.test(BK.l)?BK.l:/^stairs down/i.test(BK.l)?'Back downstairs':'Back to '+(t?t.l:BK.l),sh=bl.replace(/^Back to /,'').replace(/^Back downstairs$/,'Downstairs');nb.querySelector('b').textContent=mob()?sh.charAt(0).toUpperCase()+sh.slice(1):bl;nb.classList.remove('hide');nb.onclick=()=>{const k=p.sc.findIndex(x=>x.c===BK.to);if(k>=0)go(k,HIST.length&&HIST[HIST.length-1]===k?'back':'jump')}}else nb.classList.add('hide');
+ /* Nomad: separate trips, so a previous and a next experience instead of a way back */
+ const nx=$('#nnx');if(PL==='nomad'){const n=p.sc.length,pv=p.sc[(j-1+n)%n],nt=p.sc[(j+1)%n];
+  nb.querySelector('b').textContent=mob()?pv.l:'Previous · '+pv.l;nb.classList.remove('hide');nb.onclick=()=>go((j-1+n)%n,'jump');
+  nx.querySelector('b').textContent=mob()?nt.l:'Next · '+nt.l;nx.classList.remove('hide');nx.onclick=()=>go((j+1)%n,'jump')}else nx.classList.add('hide');
  $('#cap .ctg').onclick=()=>{capMin=!capMin;$('#cap').classList.toggle('min',capMin);$('#place').classList.toggle('capmin',capMin);$('#cap .ctg').textContent=capMin?'+':'–';fitPins()};
  if($('#abt'))$('#abt').onclick=()=>about(PL);$('#bk').onclick=()=>openHub('app',PL);
  const b=$('#lvB'),txt=s.fl||s.l;if(b.textContent!==txt){b.classList.add('swap');setTimeout(()=>{b.textContent=txt;b.classList.remove('swap')},220)}
@@ -934,7 +950,7 @@ const CLS=[
  {id:5,p:'flagship',c:'fl_academy',t:'TCS Diploma',w:'TCS Flagship · Culinary Education',d:'Applications open',sl:['Spring intake','Autumn intake']},
  {id:6,p:'nomad',c:'nm_desert',t:'Fire camp dinner',w:'TCS Nomad',d:'Overnight in the desert',sl:['Next camp weekend']},
  {id:7,p:'nomad',c:'nm_visitors',t:'Cook Egypt',w:'TCS Nomad · rooftop',d:'Class for visitors',sl:['Afternoon class','Sunset class']},
- {id:8,p:'uni',c:'fu_theatre',t:'Master class: bread',w:'Food University',d:'Guest chef on stage',sl:['Next master class']}];
+ {id:8,p:'flagship',c:'fl_stage',t:'Master class: bread',w:'TCS Flagship · the Stage',d:'Guest chef on stage',sl:['Next master class']}];
 const ONL=[['st_chef','Kitchen Basics online','Recorded course · cook along at home'],['fl_content','Egyptian classics','Recorded mini-course'],['fl_academy','Pastry foundations','Recorded mini-course'],['fl_stage','Live cook-along','Live class with a TCS chef'],['fl_pro','Food safety for teams','Pro module']];
 const SHOP=[['st_front','TCS Kits','Everything for one recipe, packed'],['fl_hall','Gift cards','Any class, any place'],['fl_market','TCS pantry','Oils, spices and condiments'],['fl_showroom','Knives and tools','What our chefs use']];
 let HT='app',APP={tab:'home',f:'all',sel:null,slot:null,seats:2,booked:[{t:'Pasta night',w:'TCS Studio',d:'Weekend evening',s:2}]};
@@ -962,7 +978,7 @@ function appScr(){const b=$('#ab');$$('#atb2 button').forEach(x=>x.classList.tog
   $('#bkb').onclick=()=>{APP.sel=null;appScr()};$$('#ab .slot').forEach(s=>s.onclick=()=>{APP.slot=s.textContent;appScr()});$('#sm').onclick=()=>{APP.seats=Math.max(1,APP.seats-1);appScr()};$('#sp').onclick=()=>{APP.seats=Math.min(8,APP.seats+1);appScr()};
   $('#pay').onclick=()=>{if(!APP.slot)return;APP.booked.unshift({t:c.t,w:c.w,d:APP.slot,s:APP.seats});APP.done=1;appScr();toast('Booked · '+c.t)};paintAll(b);return}
  if(APP.tab==='home')b.innerHTML='<h4>Good evening, Nour</h4><div class="seg">'+['Tonight','This weekend','For kids','Gifts'].map((x,i)=>'<button class="'+(i?'':'on')+'">'+x+'</button>').join('')+'</div><div class="tip"><b>Your next step</b>You loved Pasta night: try Kitchen Basics or fresh pasta online.</div>'+CLS.slice(0,3).map(pc).join('')+'<div style="font-size:12px;color:#7a6b5c;margin:10px 0 6px">Beyond the studio</div>'+CLS.filter(c=>c.p!=='studio').slice(0,3).map(pc).join('');
- if(APP.tab==='explore'){const L=APP.f==='all'?CLS:CLS.filter(c=>c.p===APP.f);b.innerHTML='<h4>Explore</h4><div class="seg">'+[['all','All'],...ORDER.map(k=>[k,P[k].n.replace('TCS ','')])].map(x=>'<button data-f="'+x[0]+'" class="'+(APP.f===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+L.map(pc).join('');$$('#ab .seg button').forEach(x=>x.onclick=()=>{APP.f=x.dataset.f;appScr()})}
+ if(APP.tab==='explore'){const L=APP.f==='all'?CLS:CLS.filter(c=>c.p===APP.f);b.innerHTML='<h4>Explore</h4><div class="seg">'+[['all','All'],...ORDER.filter(k=>!SOON[k]).map(k=>[k,P[k].n.replace('TCS ','')])].map(x=>'<button data-f="'+x[0]+'" class="'+(APP.f===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+L.map(pc).join('');$$('#ab .seg button').forEach(x=>x.onclick=()=>{APP.f=x.dataset.f;appScr()})}
  if(APP.tab==='online')b.innerHTML='<h4>TCS Online</h4><div class="seg"><button class="on">Courses</button><button>Live</button><button>Pro modules</button></div>'+ONL.map(x=>tile(x)).join('');
  if(APP.tab==='shop')b.innerHTML='<h4>Shop</h4><div class="seg"><button class="on">Kits</button><button>Gifts</button><button>Pantry</button><button>Tools</button></div>'+SHOP.map(x=>tile(x)).join('');
  if(APP.tab==='mine')b.innerHTML='<h4>My TCS</h4><div class="pc" style="cursor:default;background:#2a221c;color:#f6efe5;padding:16px"><small style="color:#e3bd74">TCS Club member</small><b style="font-size:20px;color:#f6efe5;margin:6px 0">Nour Hassan</b><small style="color:#d8ccba">Member prices · early booking · tastings</small></div><div style="font-size:12px;color:#7a6b5c">Upcoming</div>'+APP.booked.map(x=>'<div class="row2"><span><b style="font-weight:600">'+x.t+'</b><br><small style="color:#7a6b5c">'+x.w+' · '+x.d+'</small></span><span>›</span></div>').join('')+'<div style="font-size:12px;color:#7a6b5c;margin-top:14px">Progress badges</div><div class="bdg"><span>Knife skills</span><span>Fresh pasta</span><span>Baker</span><span class="off">Pastry</span></div><div style="font-size:12px;color:#7a6b5c;margin-top:12px">Recipes and certificates</div><div class="row2"><span>Kitchen Basics · certificate</span><span>›</span></div><div class="row2"><span>Fresh pasta · recipe card</span><span>›</span></div><div class="row2"><span>Ramadan kit · delivered</span><span>›</span></div>';
