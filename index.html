@@ -644,57 +644,67 @@ const XH={fl_ext:[H('Market stalls','Weekend market','Producers set up in the fo
  st_class:[H('Team building','Team building and private events','Companies and families book the studio for a cook-off and a shared meal.',['10–40 guests, one price','Weekday evenings and weekends'],['TCS'],'EGP 3,450 a guest')]};
 // level, go-to targets
 const NAV={
- st_ext:['Outside',[['st_front','Enter the studio']]], st_front:['Front desk',[['st_class','Teaching kitchen'],['st_ext','Back outside']]], st_class:['Teaching kitchen',[['st_chef','Chef’s pass'],['st_kids','Kids’ session'],['st_front','Front desk']]],
- st_kids:['Teaching kitchen',[['st_class','Evening class'],['st_front','Front desk']]], st_boh:['Back of house',[['st_class','Teaching kitchen']]], st_chef:['Teaching kitchen',[['st_boh','Back of house'],['st_class','The class']]],
- fl_ext:['Outside',[['fl_lobby','Entrance hall'],['fl_qsr','Everyday kitchen'],['fl_roof','Roof terrace']]],
- fl_lobby:['Ground floor',[['fl_hall','Market hall'],['fl_gallery','Stairs up'],['fl_stage','The Stage'],['fl_ext','Forecourt']]],
- fl_hall:['Ground floor',[['fl_market','Gourmet market'],['fl_restaurant','Restaurant'],['fl_stage','The Stage'],['fl_gallery','Stairs up'],['fl_lobby','Entrance hall']]],
- fl_market:['Ground floor',[['fl_hall','Market hall'],['fl_gallery','Stairs up'],['fl_qsr','Everyday kitchen']]],
- fl_qsr:['Ground floor',[['fl_ext','Forecourt'],['fl_market','Gourmet market']]],
+ st_ext:['Outside',[['st_front','Enter the studio']]],
+ st_front:['Front desk',[['st_class','Teaching kitchen'],['st_ext','Back outside']]],
+ st_class:['Teaching kitchen',[['st_chef','Chef’s pass'],['st_kids','Kids’ session'],['st_front','Front desk']]],
+ st_kids:['Teaching kitchen',[['st_class','Evening class']]],
+ st_chef:['Teaching kitchen',[['st_boh','Back of house'],['st_class','The class']]],
+ st_boh:['Back of house',[['st_chef','Chef’s pass']]],
+ fl_ext:['Outside',[['fl_lobby','Entrance hall'],['fl_qsr','QSR']]],
+ fl_lobby:['Ground floor',[['fl_hall','Market hall'],['fl_gallery','Stairs up'],['fl_ext','Back outside']]],
+ fl_hall:['Ground floor',[['fl_market','Gourmet Market'],['fl_restaurant','Signature Gastronomy'],['fl_stage','The Stage'],['fl_lobby','Entrance hall']]],
+ fl_market:['Ground floor',[['fl_hall','Market hall']]],
+ fl_qsr:['Ground floor',[['fl_ext','Back outside']]],
  fl_restaurant:['Ground floor',[['fl_private','Private dining'],['fl_hall','Market hall']]],
- fl_private:['Ground floor',[['fl_restaurant','Restaurant']]],
+ fl_private:['Ground floor',[['fl_restaurant','Signature Gastronomy']]],
  fl_stage:['Ground floor',[['fl_hall','Market hall']]],
- fl_gallery:['First floor',[['fl_academy','Academy kitchen'],['fl_pro','Pro kitchen'],['fl_hub','Stairs up'],['fl_showroom','Showroom'],['fl_lobby','Stairs down']]],
+ fl_gallery:['First floor',[['fl_academy','Culinary Education'],['fl_pro','TCS Pro'],['fl_hub','Stairs up'],['fl_showroom','Equipment & Technology'],['fl_lobby','Stairs down']]],
  fl_academy:['First floor',[['fl_gallery','Gallery']]],
- fl_pro:['First floor',[['fl_gallery','Gallery'],['fl_showroom','Showroom']]],
+ fl_pro:['First floor',[['fl_gallery','Gallery']]],
  fl_showroom:['First floor',[['fl_events','Events hall'],['fl_gallery','Gallery']]],
- fl_events:['First floor',[['fl_ext','Forecourt'],['fl_showroom','Showroom']]],
+ fl_events:['First floor',[['fl_showroom','Equipment & Technology']]],
  fl_hub:['Second floor',[['fl_content','Content studio'],['fl_club','Club lounge'],['fl_gallery','Stairs down']]],
- fl_content:['Second floor',[['fl_hub','Business hub']]],
- fl_club:['Second floor',[['fl_table','Chef’s Table'],['fl_roof','Stairs up'],['fl_hub','Business hub']]],
+ fl_content:['Second floor',[['fl_hub','F&B Business Hub']]],
+ fl_club:['Second floor',[['fl_table','Chef’s Table'],['fl_roof','Stairs up'],['fl_hub','F&B Business Hub']]],
  fl_table:['Second floor',[['fl_club','Club lounge']]],
- fl_roof:['Roof',[['fl_farm','Rooftop farm'],['fl_club','Stairs down']]],
+ fl_roof:['Roof',[['fl_farm','The Farm'],['fl_club','Stairs down']]],
  fl_farm:['Roof',[['fl_roof','Roof terrace']]],
- nm_desert:['Western Desert',[]], nm_coast:['North Coast',[]], nm_visitors:['Cairo rooftop',[]], nm_market:['Old Cairo',[]], nm_farm:['Fayoum',[]], nm_retreat:['Oasis',[]], nm_camp:['Garden camp',[]], nm_resort:['Red Sea resort',[]],
- fu_campus:['Campus · outside',[['fu_court','Courtyard'],['fu_atrium','Main hall'],['fu_garden','Greenhouses']]],
- fu_court:['Campus · outside',[['fu_atrium','Main hall'],['fu_dining','Student restaurant'],['fu_garden','Greenhouses'],['fu_residence','Residence'],['fu_incubator','Incubator']]],
- fu_atrium:['Main building',[['fu_theatre','Demonstration theatre'],['fu_library','Library · stairs up'],['fu_kitchens','Teaching kitchens'],['fu_court','Courtyard']]],
- fu_theatre:['Main building',[['fu_atrium','Main hall']]], fu_library:['Main building',[['fu_atrium','Main hall · stairs down']]],
- fu_kitchens:['Teaching block',[['fu_pastry','Pastry lab'],['fu_lab','Food science lab'],['fu_atrium','Main hall']]], fu_pastry:['Teaching block',[['fu_kitchens','Teaching kitchens']]],
- fu_lab:['Teaching block',[['fu_kitchens','Teaching kitchens'],['fu_sensory','Sensory lab']]], fu_sensory:['Teaching block',[['fu_lab','Food science lab']]],
- fu_incubator:['Innovation building',[['fu_court','Courtyard'],['fu_sensory','Sensory lab']]], fu_garden:['Campus · outside',[['fu_court','Courtyard'],['fu_dining','Student restaurant']]],
- fu_dining:['Courtyard side',[['fu_court','Courtyard'],['fu_garden','Greenhouses']]], fu_residence:['Residence wing',[['fu_court','Courtyard']]], fu_grad:['Courtyard · event',[['fu_court','Courtyard']]]};
+ fu_campus:['Campus · outside',[['fu_court','Enter the campus']]],
+ fu_court:['Campus · outside',[['fu_atrium','Main hall'],['fu_dining','Student restaurant'],['fu_garden','Greenhouses'],['fu_residence','Residence'],['fu_incubator','Incubator'],['fu_grad','Graduation day'],['fu_campus','Campus gate']]],
+ fu_atrium:['Main building',[['fu_theatre','Demonstration theatre'],['fu_library','Stairs up · library'],['fu_kitchens','Teaching kitchens'],['fu_court','Courtyard']]],
+ fu_theatre:['Main building',[['fu_atrium','Main hall']]],
+ fu_library:['Main building',[['fu_atrium','Stairs down · main hall']]],
+ fu_kitchens:['Teaching block',[['fu_pastry','Pastry lab'],['fu_lab','Food science lab'],['fu_atrium','Main hall']]],
+ fu_pastry:['Teaching block',[['fu_kitchens','Teaching kitchens']]],
+ fu_lab:['Teaching block',[['fu_sensory','Sensory lab'],['fu_kitchens','Teaching kitchens']]],
+ fu_sensory:['Teaching block',[['fu_lab','Food science lab']]],
+ fu_incubator:['Innovation building',[['fu_court','Courtyard']]],
+ fu_garden:['Campus · outside',[['fu_court','Courtyard']]],
+ fu_dining:['Courtyard side',[['fu_court','Courtyard']]],
+ fu_residence:['Residence wing',[['fu_court','Courtyard']]],
+ fu_grad:['Courtyard · event',[['fu_court','Courtyard']]],
+ nm_desert:['Western Desert',[]], nm_coast:['North Coast',[]], nm_visitors:['Cairo rooftop',[]], nm_market:['Old Cairo',[]], nm_farm:['Fayoum',[]], nm_retreat:['Oasis',[]], nm_camp:['Garden camp',[]], nm_resort:['Red Sea resort',[]]};
 // positions on the images: hs in order, then go in order (fractions of width, height)
 const POS={
  st_ext:{hs:[[.5,.52],[.56,.2]],go:[[.66,.62]]},
  st_front:{hs:[[.85,.3],[.72,.6],[.62,.4]],go:[[.25,.6],[.05,.78]]},
  st_class:{hs:[[.72,.55],[.36,.62],[.86,.34]],go:[[.5,.42],[.62,.3],[.07,.62]]},
- st_kids:{hs:[[.55,.62]],go:[[.62,.35],[.15,.48]]},
+ st_kids:{hs:[[.55,.62]],go:[[.62,.35]]},
  st_boh:{hs:[[.95,.55],[.38,.66]],go:[[.75,.42]]},
  st_chef:{hs:[[.6,.72]],go:[[.88,.3],[.15,.62]]},
- fl_ext:{hs:[[.42,.38],[.78,.74],[.18,.86]],go:[[.43,.67],[.62,.64],[.44,.16]]},
- fl_lobby:{hs:[[.33,.7],[.38,.5],[.56,.76]],go:[[.09,.56],[.67,.42],[.73,.6],[.9,.56]]},
- fl_hall:{hs:[[.9,.42],[.18,.62],[.47,.68],[.3,.84]],go:[[.83,.62],[.68,.5],[.5,.5],[.2,.5],[.06,.8]]},
- fl_market:{hs:[[.16,.74],[.84,.66],[.92,.28],[.07,.9]],go:[[.46,.6],[.58,.44],[.05,.56]]},
- fl_qsr:{hs:[[.28,.74],[.88,.6],[.82,.86]],go:[[.74,.42],[.08,.58]]},
+ fl_ext:{hs:[[.42,.38],[.78,.74],[.18,.86]],go:[[.43,.67],[.62,.64]]},
+ fl_lobby:{hs:[[.33,.7],[.38,.5],[.56,.76]],go:[[.09,.56],[.67,.42],[.9,.56]]},
+ fl_hall:{hs:[[.9,.42],[.18,.62],[.47,.68],[.3,.84]],go:[[.83,.62],[.68,.5],[.5,.5],[.06,.8]]},
+ fl_market:{hs:[[.16,.74],[.84,.66],[.92,.28],[.07,.9]],go:[[.46,.6]]},
+ fl_qsr:{hs:[[.28,.74],[.88,.6],[.82,.86]],go:[[.74,.42]]},
  fl_restaurant:{hs:[[.76,.6],[.88,.48],[.4,.66]],go:[[.45,.32],[.1,.6]]},
  fl_private:{hs:[[.5,.66],[.12,.62]],go:[[.4,.3]]},
  fl_stage:{hs:[[.3,.56],[.56,.48],[.86,.72]],go:[[.72,.47]]},
  fl_gallery:{hs:[[.56,.6],[.42,.56]],go:[[.2,.56],[.88,.58],[.55,.3],[.72,.44],[.1,.88]]},
  fl_academy:{hs:[[.65,.66],[.42,.52],[.22,.58]],go:[[.86,.42]]},
- fl_pro:{hs:[[.28,.56],[.62,.5],[.86,.82]],go:[[.38,.34],[.95,.28]]},
+ fl_pro:{hs:[[.28,.56],[.62,.5],[.86,.82]],go:[[.38,.34]]},
  fl_showroom:{hs:[[.12,.55],[.24,.62],[.67,.44],[.8,.63]],go:[[.48,.38],[.04,.72]]},
- fl_events:{hs:[[.48,.62],[.32,.7],[.92,.76],[.68,.64]],go:[[.13,.62],[.95,.36]]},
+ fl_events:{hs:[[.48,.62],[.32,.7],[.92,.76],[.68,.64]],go:[[.95,.36]]},
  fl_hub:{hs:[[.18,.72],[.47,.4],[.42,.62],[.62,.76]],go:[[.87,.36],[.96,.62],[.3,.52]]},
  fl_content:{hs:[[.5,.74],[.1,.62],[.33,.6]],go:[[.93,.52]]},
  fl_club:{hs:[[.6,.56],[.84,.62],[.12,.52],[.9,.8]],go:[[.36,.42],[.68,.28],[.93,.74]]},
@@ -752,6 +762,7 @@ for(const k in P){const by={};P[k].sc.forEach(s=>by[s.c]=s);Object.assign(by,EX)
  A.how=['A destination partner provides the building; TCS runs every vertical','Each vertical is measured on its own, with shared back of house, procurement, marketing, finance, people and technology','Rooms are shared by time: classes by day, dinners and shows by night','Every booking, membership and payment runs on the digital hub'];
  A.phase=['The Flagship opens with partner capital in a later phase','It becomes the blueprint for more campuses, standalone Signature Gastronomy restaurants, F&B hubs, TCS food brands and hospitality management'];
  P.flagship.lead='Where culinary heritage meets the future of food: seven connected businesses in one destination, from culinary education and fine dining to an F&B business hub, a farm, a market and professional equipment.';
+ P.studio.sc.forEach(s=>{if(s.c==='st_chef')s.l='Chef’s pass'});
  /* Nomad: every experience links to the others */
  const nm=P.nomad.sc;nm.forEach(s=>{s.go=nm.filter(o=>o!==s).map(o=>({to:o.c,l:o.l}))})})();
 window.__P=P;
@@ -880,7 +891,7 @@ function scene(j){const p=P[PL],s=p.sc[j];SI=j;PX=0;
  paintAll($('#hsl'));
  $$('#cap .ex button[data-k],#hsl .pin[data-k] .pb').forEach(b=>b.onclick=()=>openP(+b.closest('[data-k]').dataset.k));
  $$('#cap .ex button[data-to],#hsl .pin.go .pb').forEach(b=>b.onclick=()=>{const t=p.sc.findIndex(x=>x.c===b.closest('[data-to]').dataset.to);if(t>=0)go(t)});
- const nb=$('#nbk');if(BK){const t=p.sc.find(x=>x.c===BK.to);const bl=/^back/i.test(BK.l)?BK.l:'Back to '+(t?t.l:BK.l),sh=bl.replace(/^Back to /,'');nb.querySelector('b').textContent=mob()?sh.charAt(0).toUpperCase()+sh.slice(1):bl;nb.classList.remove('hide');nb.onclick=()=>{const k=p.sc.findIndex(x=>x.c===BK.to);if(k>=0)go(k,HIST.length&&HIST[HIST.length-1]===k?'back':'jump')}}else nb.classList.add('hide');
+ const nb=$('#nbk');if(BK){const t=p.sc.find(x=>x.c===BK.to);const bl=/^back/i.test(BK.l)?BK.l:/^stairs down/i.test(BK.l)?'Back downstairs':'Back to '+(t?t.l:BK.l),sh=bl.replace(/^Back to /,'').replace(/^Back downstairs$/,'Downstairs');nb.querySelector('b').textContent=mob()?sh.charAt(0).toUpperCase()+sh.slice(1):bl;nb.classList.remove('hide');nb.onclick=()=>{const k=p.sc.findIndex(x=>x.c===BK.to);if(k>=0)go(k,HIST.length&&HIST[HIST.length-1]===k?'back':'jump')}}else nb.classList.add('hide');
  $('#cap .ctg').onclick=()=>{capMin=!capMin;$('#cap').classList.toggle('min',capMin);$('#place').classList.toggle('capmin',capMin);$('#cap .ctg').textContent=capMin?'+':'–';fitPins()};
  if($('#abt'))$('#abt').onclick=()=>about(PL);$('#bk').onclick=()=>openHub('app',PL);
  const b=$('#lvB'),txt=s.fl||s.l;if(b.textContent!==txt){b.classList.add('swap');setTimeout(()=>{b.textContent=txt;b.classList.remove('swap')},220)}
