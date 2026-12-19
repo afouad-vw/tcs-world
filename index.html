@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TCS World · The Cooking School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, generous, chef-led; the whole of TCS in one walk.
+   IDEA: a world of four places (Studio, Flagship, Nomad, Food University) around one digital hub.
+   COLOUR and TYPE: TCS ink, cream and gold; forest green for action; Cormorant titles, Poppins text. */
+:root{--ink:#2a221c;--ink2:#1c1612;--cream:#f6efe5;--peach:#f1e7d8;--tan:#e6d7be;--gold:#c7963f;--gold2:#e3bd74;--brown:#7a5418;--green:#2f5a43;--green2:#4e7d3a;--brick:#a4472b;--teal:#3f6e73;--mute:#b8ab9a;--line:rgba(246,239,229,.14);--line2:rgba(246,239,229,.26);--glass:rgba(28,22,18,.4)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--ink2);color:var(--cream);font:14px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.view{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .7s ease}
+.view.on{opacity:1;pointer-events:auto}
+/* image slots: real image when it exists, a labelled placeholder until then */
+.ph{background-color:#3a2e25;background-size:cover;background-position:center}
+.ph.miss{background-image:radial-gradient(120% 90% at 30% 20%,rgba(199,150,63,.35),transparent 60%),radial-gradient(90% 80% at 80% 90%,rgba(47,90,67,.45),transparent 60%),linear-gradient(135deg,#3b2f26,#1f1914)!important}
+.ph.miss::after{content:'Image to come · ' attr(data-code);position:absolute;right:14px;bottom:14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(246,239,229,.55);border:1px dashed rgba(246,239,229,.3);padding:4px 9px;border-radius:8px;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:22px;background:var(--cream);color:var(--ink);font-weight:500;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.gd{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#21180c}
+.btn.gh{background:rgba(246,239,229,.08);color:var(--cream);border:1px solid var(--line2);backdrop-filter:blur(10px)}
+.btn.s{height:34px;padding:0 14px;font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;font-size:12px;background:rgba(246,239,229,.08);border:1px solid var(--line);white-space:nowrap}
+.chip.g{background:rgba(78,125,58,.22);border-color:rgba(78,125,58,.5);color:#cfe5c2}
+.chip.o{background:rgba(199,150,63,.18);border-color:rgba(199,150,63,.45);color:var(--gold2)}
+
+/* landing */
+#land{display:grid;place-items:center}
+#land .bg{position:absolute;inset:0;transform:scale(1.06);animation:kb 24s ease-in-out infinite alternate}
+#land .sh{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(20,15,11,.78) 0%,rgba(20,15,11,.5) 55%,rgba(20,15,11,.3) 100%)}
+#land .in{position:relative;z-index:3;width:min(720px,90vw);text-align:center;display:flex;flex-direction:column;align-items:center}
+#land img{height:52px;margin-bottom:26px}
+#land h1{font-size:clamp(36px,5.2vw,68px);max-width:680px}
+#land .kick{justify-content:center;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px}
+#land .kick::after{content:"";width:26px;height:1px;background:var(--gold)}
+.cta.big{min-height:48px;padding:12px 28px;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.cta .i{width:16px;height:16px}
+#land p{max-width:560px;color:#e4d8c6;font-size:14.5px;margin:16px 0 22px}
+.four{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:26px}
+@keyframes kb{to{transform:scale(1.14) translate(-1%,-1%)}}
+
+/* top bar */
+.top{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:14px 20px;background:linear-gradient(180deg,rgba(20,15,11,.75),transparent);pointer-events:none}
+.top>*{pointer-events:auto}
+.top .lg{height:34px;cursor:pointer}
+.crumb{font-size:12.5px;color:#e4d8c6;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.crumb b{font-weight:500;color:var(--cream)}
+.top .sp{flex:1;pointer-events:none}
+
+/* world */
+#world .bg{position:absolute;inset:0}
+#wst{position:absolute;left:50%;top:50%;width:max(100vw,179.2vh);aspect-ratio:3200/1786;transform:translate(-50%,-50%)}
+#wst #pins{position:absolute;inset:0}
+#wst{will-change:transform}
+#wsvg{position:absolute;inset:0;width:100%;height:100%;display:none}
+#world.nomap #wsvg{display:block}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,rgba(20,15,11,0) 50%,rgba(20,15,11,.42) 100%),linear-gradient(0deg,rgba(20,15,11,.55),rgba(20,15,11,0) 30%);transition:background .5s}
+#place .vig{background:linear-gradient(90deg,rgba(20,15,11,.35),rgba(20,15,11,0) 45%),radial-gradient(ellipse at 50% 45%,rgba(20,15,11,0) 50%,rgba(20,15,11,.4) 100%),linear-gradient(0deg,rgba(20,15,11,.55),rgba(20,15,11,0) 30%)}
+#world .pin,#world .dock{transition:opacity .8s}
+#world:not(.ready) .pin,#world:not(.ready) .dock,#world:not(.ready) .wcap{opacity:0;pointer-events:none}
+
+/* glass, kicker, toggles */
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.06em;color:var(--gold2);margin-bottom:8px}
+.kick::before{content:"";width:26px;height:1px;background:var(--gold)}
+.tg,.cx{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(28,22,18,.55);font-size:17px;line-height:1;padding:0;color:var(--cream);transition:background .3s,color .3s}
+.tg:hover,.cx:hover,.tg:focus-visible,.cx:focus-visible{background:var(--gold2);color:var(--ink);outline:none}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 18px;border-radius:30px;background:var(--cream);color:var(--ink);font-size:13px;font-weight:500;transition:background .3s,transform .3s}
+.cta:hover,.cta:focus-visible{background:var(--gold2);outline:none;transform:translateY(-2px)}
+.cta.gh{background:rgba(246,239,229,.1);color:var(--cream);border:1px solid var(--line2)}
+.cta.gh:hover{background:var(--gold2);color:var(--ink)}
+
+/* top bar pills */
+.top .btn.s{height:auto;min-height:34px;padding:6px 13px;border-radius:40px;background:rgba(28,22,18,.45);color:var(--cream);border:1px solid var(--line2);backdrop-filter:blur(10px);font-size:12.5px;font-weight:400;transition:background .3s,color .3s}
+.top .btn.s .i{width:15px;height:15px}
+.top .btn.s:hover,.top .btn.s:focus-visible{background:var(--gold2);color:var(--ink);transform:none;outline:none}
+
+/* pins (world and rooms) */
+.pin{position:absolute;width:0;height:0;z-index:4}
+.pin:hover,.pin:focus-within{z-index:8}
+.pb{position:absolute;left:-19px;top:-19px;width:max-content;display:flex;align-items:center;gap:10px;text-align:left;white-space:nowrap}
+.pin.left .pb{left:auto;right:-19px;flex-direction:row-reverse}
+.pb:focus-visible{outline:none}
+.dot{position:relative;flex:none;width:38px;height:38px}
+.dot::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(199,150,63,.6),0 4px 16px rgba(0,0,0,.45);transition:transform .35s,background .35s}
+.dot::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid var(--gold2);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.lab{flex:none;white-space:nowrap;background:rgba(28,22,18,.62);backdrop-filter:blur(8px);border:1px solid var(--line2);padding:5px 12px;border-radius:30px;font-size:12.5px;color:var(--cream);transition:background .3s,color .3s,transform .35s}
+.lab small{display:block;font-size:10.5px;color:#d8ccba;transition:color .3s}
+.pb:hover .lab,.pb:focus-visible .lab,.pin.on .lab{background:var(--gold2);color:var(--ink);transform:translateX(3px)}
+.pb:hover .lab small,.pin.on .lab small{color:#4a3a28}
+.pin.left .pb:hover .lab,.pin.left .pb:focus-visible .lab,.pin.left.on .lab{transform:translateX(-3px)}
+.pb:hover .dot::before,.pb:focus-visible .dot::before,.pin.on .dot::before{transform:scale(1.35);background:var(--gold2)}
+#world .lab{font-family:'Cormorant Garamond',Georgia,serif;font-size:16.5px;font-weight:600;padding:5px 13px 6px;line-height:1.15}
+#world .lab small{font-family:Poppins,system-ui,sans-serif;font-weight:400}
+#world .pin.hub .dot::before{background:var(--gold2)}
+/* go-to pins: a cream disc with an arrow, cream label */
+.pin.go .dot{width:38px;height:38px;display:grid;place-items:center}
+.pin.go .dot::before{inset:3px;background:var(--cream);box-shadow:0 0 0 5px rgba(246,239,229,.22),0 6px 18px rgba(0,0,0,.45)}
+.pin.go .dot::after{inset:-4px;border:1.5px solid rgba(246,239,229,.75);animation:ring 2.2s ease-out infinite}
+.pin.go .dot .i{position:relative;z-index:1;stroke:var(--ink);width:15px;height:15px;transition:transform .35s}
+.pin.go .lab{background:var(--cream);color:var(--ink);border-color:transparent;font-weight:500}
+.pin.go .pb:hover .dot::before,.pin.go .pb:focus-visible .dot::before{transform:scale(1.08);background:var(--gold2)}
+.pin.go .pb:hover .dot .i{transform:translateX(2px)}
+.pin.go .pb:hover .lab{background:var(--gold2)}
+/* hover preview */
+.pv{position:absolute;left:-90px;bottom:30px;width:230px;border-radius:16px;overflow:hidden;background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.pin.left .pv{left:auto;right:-100px}
+.pin.dn .pv{bottom:auto;top:30px}
+.pv i{display:block;height:118px;background-size:cover;background-position:center}
+.pv i.ph.miss::after{display:none}
+.pv div{padding:10px 13px 12px;font-size:13px;line-height:1.4;white-space:normal;color:var(--cream)}
+.pv b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:18px;margin-bottom:2px}
+.pv span{color:var(--gold2)}
+.pin:hover .pv,.pin:focus-within .pv{opacity:1;transform:none}
+@keyframes pop{0%{transform:scale(.9)}50%{transform:scale(1.08)}100%{transform:none}}
+.pin.pop .lab{background:var(--gold2);color:var(--ink);animation:pop .7s cubic-bezier(.2,.8,.2,1)}
+
+/* world caption, dock and place card */
+.wcap{position:absolute;left:max(3vw,20px);top:88px;z-index:5;width:min(440px,88vw);padding:20px 24px 18px;border-radius:22px;background:rgba(28,22,18,.34);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 50px rgba(0,0,0,.25);text-shadow:0 1px 12px rgba(0,0,0,.35);transition:opacity .4s}
+.wcap h2{font-size:clamp(30px,3vw,42px);padding-right:34px}
+.wcap p{font-size:14.5px;color:#eee5d8;margin:10px 0 0}
+.wcap .ctg{position:absolute;top:12px;right:12px;width:30px;height:30px;font-size:15px}
+.wcap .ct{display:none}
+.wcap.min{padding:10px 52px 10px 18px;width:auto}
+.wcap.min .kick,.wcap.min h2,.wcap.min p{display:none}
+.wcap.min .ct{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;white-space:nowrap}
+.wcap.min .ctg{top:50%;transform:translateY(-50%);right:9px}
+#world .dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;gap:6px;padding:6px;border-radius:40px;background:rgba(28,22,18,.5);backdrop-filter:blur(12px);border:1px solid var(--line2);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#world .dock::-webkit-scrollbar{display:none}
+#world .dock button{flex:none;display:flex;align-items:center;gap:7px;min-height:34px;padding:6px 13px;border-radius:30px;font-size:12.5px;white-space:nowrap;transition:background .3s,color .3s}
+#world .dock button i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+#world .dock button:hover,#world .dock button.on{background:var(--cream);color:var(--ink)}
+.wcard{position:absolute;z-index:7;width:min(460px,calc(100vw - 32px));border-radius:24px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 70px rgba(0,0,0,.4);opacity:0;transform:translateY(12px) scale(.97);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.wcard.show{opacity:1;transform:none;pointer-events:auto}
+.wcard .tgs{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:6px}
+.cimg{height:130px;position:relative}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,22,18,.75),rgba(28,22,18,0) 60%)}
+.cimg.ph.miss::after{content:"";border:0;inset:0;padding:0;right:0;bottom:0}
+.cimg span{position:absolute;left:18px;bottom:12px;z-index:1;font-size:12px;background:var(--gold2);color:var(--ink);border-radius:30px;padding:4px 11px;max-width:calc(100% - 36px)}
+.cb{padding:15px 20px 18px;max-height:calc(100vh - 300px);overflow-y:auto;scrollbar-width:thin}
+.cb h3{font-size:26px}
+.cb p{margin:6px 0 12px;font-size:13px;color:#eee5d8}
+.cb ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px;font-size:12.5px;line-height:1.45}
+.cb ul.ctp{display:none}.cb ul.ctp.on{display:grid}
+.ctp b{font-weight:500;color:var(--gold2)}
+.wcard .ctb{margin:4px 0 12px}
+.wcard.min .ctb{display:none}
+.cb li{padding-left:18px;position:relative}
+.cb li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--gold2)}
+.wcard.min{width:auto}
+.wcard.min .cimg,.wcard.min .cb p,.wcard.min .cb ul,.wcard.min .cta{display:none!important}
+.wcard.min .cb{padding:12px 92px 12px 18px}
+.wcard.min .cb h3{font-size:21px;white-space:nowrap}
+.wcard.min .tgs{top:50%;transform:translateY(-50%)}
+
+/* place viewer */
+#place{overflow:hidden}
+#place .stage{position:absolute;inset:0;overflow:hidden;will-change:transform}
+#hsl{will-change:transform}
+.scn{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease,transform 9s ease;transform:scale(1.04)}
+.scn.on{opacity:1;transform:scale(1)}
+#hsl{position:absolute;z-index:6;pointer-events:none;transition:opacity .4s}
+#hsl .pin{pointer-events:auto;animation:fi2 .6s ease both}
+#hsl .pin.off{display:none}
+@keyframes fi2{from{opacity:0}to{opacity:1}}
+#place.moving #hsl,#place.moving .cap{opacity:0!important;pointer-events:none}
+.cap{position:absolute;z-index:5;width:min(340px,86vw);padding:17px 19px 16px;border-radius:22px;background:rgba(28,22,18,.36);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 50px rgba(0,0,0,.25);text-shadow:0 1px 12px rgba(0,0,0,.35);transition:opacity .4s,left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1)}
+.cap h2{font-size:clamp(22px,2vw,28px);padding-right:30px}
+.cap p{font-size:13px;line-height:1.55;color:#eee5d8;margin:8px 0 0}
+.cap .ctg{position:absolute;top:11px;right:11px;width:26px;height:26px;font-size:14px}
+.cap .ct{display:none}
+.exl{margin-top:12px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);opacity:.85}
+.exl+.ex{margin-top:7px}
+.ex{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.ex button{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 10px;border-radius:30px;background:rgba(246,239,229,.12);border:1px solid var(--line2);font-size:11.5px;color:var(--cream);text-shadow:none;transition:background .3s,color .3s,transform .3s}
+.ex button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.ex button:hover,.ex button:focus-visible{background:var(--gold2);color:var(--ink);outline:none;transform:translateY(-2px)}
+.ex button.go{background:var(--cream);color:var(--ink);border-color:transparent;font-weight:500}
+.ex button.go::before{display:none}
+.ex button.go .ar{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:10.5px;margin-left:2px}
+.ex button.go:hover{background:var(--gold2)}
+.ex.apx button{background:rgba(199,150,63,.22);border-color:rgba(227,189,116,.45)}
+.ex.apx button::before{display:none}
+.ex.apx button .i{width:13px;height:13px}
+.ex.apx button:hover{background:var(--gold2)}
+.cap.min{padding:8px 46px 8px 16px;width:auto;max-width:86vw}
+.cap.min .kick,.cap.min h2,.cap.min p,.cap.min .ex,.cap.min .exl{display:none}
+.cap.min .ct{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:600;line-height:1.2;white-space:nowrap}
+.cap.min .ctg{top:50%;transform:translateY(-50%);right:9px}
+.lvl{position:absolute;right:max(3vw,16px);bottom:26px;z-index:6;text-align:right;text-shadow:0 2px 16px rgba(0,0,0,.5);pointer-events:none}
+.lvl small{display:block;font-size:11.5px;color:#d8ccba;letter-spacing:.04em}
+.lvl b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(26px,3vw,40px);line-height:1;transition:opacity .4s,transform .4s}
+.lvl b.swap{opacity:0;transform:translateY(10px)}
+.cnt{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;font-size:12.5px;color:#d8ccba;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cnt span{min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.rnd{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(28,22,18,.5);border:1px solid var(--line2);backdrop-filter:blur(10px);color:var(--cream);transition:background .3s,color .3s}
+.rnd:hover,.rnd:focus-visible{background:var(--gold2);color:var(--ink);outline:none}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);z-index:6;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.secw{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:45;width:250px}
+#secB{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:34px;padding:5px 14px;font-size:12.5px;border-radius:30px;background:rgba(28,22,18,.55);border:1px solid var(--line2);backdrop-filter:blur(6px);color:var(--cream);transition:background .3s}
+#secB:hover{background:rgba(28,22,18,.75)}
+#secB span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#secB i{font-style:normal;color:var(--gold2);transition:transform .3s}
+.secw.open #secB i{transform:rotate(180deg)}
+.secl{display:none;margin-top:6px;border-radius:16px;overflow:hidden;overflow-y:auto;max-height:calc(100vh - 110px);background:rgba(28,22,18,.9);border:1px solid var(--line2);backdrop-filter:blur(10px);overscroll-behavior:contain}
+.secw.open .secl{display:block}
+.secl button{display:flex;gap:10px;width:100%;text-align:left;padding:7px 14px;min-height:34px;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px;color:var(--cream);transition:background .2s}
+.secl button:hover{background:rgba(246,239,229,.08)}
+.secl button b{font-weight:400;color:var(--gold2);width:22px;flex:none}
+.secl button.on{background:rgba(199,150,63,.24)}
+.secl .sh2{padding:10px 16px 4px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);opacity:.8}
+.nbk{position:fixed;z-index:44;top:72px;left:max(2vw,16px);display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:4px 14px 4px 4px;border-radius:40px;background:rgba(28,22,18,.6);border:1px solid var(--line2);backdrop-filter:blur(10px);color:var(--cream);font-size:12.5px;transition:opacity .4s,background .3s,color .3s}
+.nbk span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--ink);font-size:14px}
+.nbk b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nbk:hover,.nbk:focus-visible{background:var(--gold2);color:var(--ink);outline:none}
+.nbk.hide{opacity:0;pointer-events:none}
+.phint{position:fixed;left:50%;top:62px;transform:translate(-50%,-8px);z-index:44;padding:8px 14px;border-radius:30px;background:rgba(28,22,18,.85);border:1px solid var(--line2);font-size:12px;color:var(--cream);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+.phint.on{opacity:1;transform:translate(-50%,0)}
+.phint .pa{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--cream);color:var(--ink);font-size:11px;font-weight:700}
+.phint .pd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 3px rgba(199,150,63,.6);margin:0 2px}
+
+/* pop-up */
+#pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:max(3vw,14px);visibility:hidden;pointer-events:none}
+#pop.open{visibility:visible;pointer-events:auto}
+.pbg{position:absolute;inset:0;background:rgba(12,9,7,.35);opacity:0;transition:opacity .5s}
+#pop.open .pbg{opacity:1}
+.ppan{position:relative;width:min(960px,100%);max-height:min(620px,90vh);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--glass);backdrop-filter:blur(9px);border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#pop.open .ppan{opacity:1;transform:none}
+.pimg{position:relative;overflow:hidden;min-height:380px}
+.pimg i{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;transition:background-position .6s}
+.pimg i.ph.miss::after{display:none}
+.px{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(28,22,18,.55);backdrop-filter:blur(8px);font-size:19px;line-height:1;color:var(--cream);transition:background .3s,color .3s}
+.px:hover,.px:focus-visible{background:var(--gold2);color:var(--ink);outline:none}
+.pbody{padding:clamp(22px,2.6vw,34px);overflow-y:auto;overscroll-behavior:contain;text-shadow:0 1px 10px rgba(0,0,0,.4);background:linear-gradient(90deg,rgba(28,22,18,.3),rgba(28,22,18,.12))}
+.pst{font-size:12px;color:var(--gold2);margin-bottom:10px;letter-spacing:.04em}
+.pbody h3{font-size:clamp(26px,2.6vw,34px);padding-right:40px}
+.pbody p{font-size:14px;color:#eee5d8;margin:12px 0 18px}
+.pbody ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.pbody li{padding-left:20px;position:relative;font-size:13.5px}
+.pbody li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--gold2)}
+.pbody .steps{counter-reset:s}
+.pbody .steps li{counter-increment:s;padding-left:34px}
+.pbody .steps li::before{content:counter(s);top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:var(--ink);font-size:11.5px;font-weight:600;text-shadow:none}
+.pbody .kv{margin:0 0 18px}
+.pby{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#d8ccba}
+.pby b{font-weight:500;color:var(--cream);padding:4px 11px;border-radius:20px;background:rgba(246,239,229,.1);border:1px solid var(--line2)}
+.pact{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+.pnav button{background:rgba(246,239,229,.08);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:10px 18px;min-height:44px;font-size:14px;color:var(--cream);transition:background .3s,color .3s;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav button:hover,.pnav button:focus-visible{background:var(--gold2);color:var(--ink);outline:none}
+.pnav button[hidden]{display:block;visibility:hidden}
+.ctb{display:flex;gap:4px;padding:4px;margin:0 0 16px;border-radius:30px;background:rgba(246,239,229,.08);border:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+.ctb button{flex:1;border-radius:30px;padding:7px 11px;font-size:12px;color:#e4d8c6;white-space:nowrap;text-shadow:none}
+.ctb button.on{background:var(--cream);color:var(--ink)}
+.ctb button:hover:not(.on){background:rgba(246,239,229,.14)}
+
+@media(max-width:760px){
+ .wcap{top:66px;left:12px;right:12px;width:auto;padding:16px 18px}.wcap h2{font-size:26px}.wcap p{font-size:13.5px}
+ .wcap.min{right:auto}
+ .wcard{left:12px!important;right:12px;top:auto!important;bottom:76px;width:auto}
+ .wcard.show~.wcap{opacity:0;pointer-events:none}
+ .cimg{height:110px}
+ .cb{max-height:44vh}
+ #world .dock{bottom:14px}
+ #world .lab small{display:none}#world .lab{font-size:16px;padding:6px 12px}
+ .cap{left:14px!important;right:14px;top:auto!important;bottom:64px;width:auto;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+ .cap h2{font-size:26px}.cap p{font-size:14px;margin-top:8px}
+ .cap .ex button{background:rgba(28,22,18,.5);font-size:12px;min-height:32px;padding:5px 11px}
+ .cap .ex button.go{background:var(--cream)}
+ .cap .ctg{top:0;right:0}
+ .cap.min{right:auto!important;padding:9px 48px 9px 16px;background:rgba(28,22,18,.55);border:1px solid var(--line2);border-radius:30px;backdrop-filter:blur(8px)}
+ #place:not(.capmin) .vig{background:linear-gradient(0deg,rgba(20,15,11,.94) 0%,rgba(20,15,11,.62) 45%,rgba(20,15,11,0) 70%)}
+ #place:not(.capmin) #hsl{opacity:0;pointer-events:none}
+ #place:not(.capmin) #hsl .pin{pointer-events:none}
+ .lvl{display:none}
+ .cnt{left:auto;right:12px;transform:none;bottom:10px;gap:8px}.cnt span{min-width:40px}.rnd{width:36px;height:36px}
+ .secw{top:66px;left:12px;transform:none;width:min(220px,calc(100vw - 150px))}
+ .nbk{top:66px;left:auto;right:12px;max-width:calc(100vw - 252px);min-height:38px;padding:4px 12px 4px 4px;font-size:12px}.nbk span{width:26px;height:26px}
+ .phint{top:112px;white-space:normal;width:max-content;max-width:calc(100vw - 24px);text-align:center}
+ .lab{font-size:12.5px;padding:6px 11px}
+ .pv{display:none}
+ #pop{padding:10px;align-items:end}
+ .ppan{display:block;max-height:88vh;overflow-y:auto;border-radius:24px}
+ .pimg{min-height:0;height:54vw}
+ .pbody{overflow:visible;padding:22px 20px 24px}.pbody h3{font-size:28px}.pbody p{font-size:14.5px}
+}
+/* drawer card */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(10,8,6,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(500px,100vw);background:linear-gradient(180deg,#2a221c,#1c1612);border-left:1px solid var(--line2);transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+.drw.on{transform:none}
+.drw .hd{height:220px;flex:none;position:relative}
+.drw .hd::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#2a221c,transparent 70%);z-index:1}
+.drw .x{position:absolute;right:14px;top:14px;z-index:3}
+.drw .bd{flex:1;overflow-y:auto;padding:4px 24px 28px}
+.drw h3{font-size:34px;margin:6px 0 10px}
+.drw p{color:#e4d8c6}
+.drw ul{list-style:none;padding:0;margin:14px 0}
+.drw li{padding:9px 0 9px 22px;border-bottom:1px solid var(--line);position:relative;font-size:13.5px}
+.drw li::before{content:'';position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.kv div{background:rgba(246,239,229,.05);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kv small{display:block;color:var(--mute);font-size:11px}.kv b{font-weight:500}
+.by{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+
+/* about-the-place panel */
+.tabs{display:inline-flex;gap:3px;padding:4px;border-radius:14px;background:rgba(246,239,229,.06);border:1px solid var(--line);margin:4px 0 14px}
+.tabs button{padding:7px 13px;border-radius:10px;font-size:13px;color:#d8ccba}
+.tabs button.on{background:rgba(246,239,229,.12);color:var(--cream)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding-left:38px}
+.steps li::before{content:counter(s);width:24px;height:24px;top:8px;left:0;display:grid;place-items:center;background:var(--green);color:#fff;font-size:12px;font-weight:600}
+
+/* hub */
+#hub{background:radial-gradient(80% 60% at 70% 10%,rgba(199,150,63,.18),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(47,90,67,.3),transparent 60%),var(--ink2);overflow-y:auto}
+#hub .wrap{width:min(1240px,94vw);margin:0 auto;padding:96px 0 60px}
+.hhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.hhead h2{font-size:clamp(40px,5vw,64px)}
+.hhead p{color:#e4d8c6;margin:12px 0 0}
+.hhead .ph{height:230px;border-radius:22px;position:relative;border:1px solid var(--line)}
+.htabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.htabs button{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(246,239,229,.04);text-align:left;transition:border-color .2s,background .2s}
+.htabs button.on{border-color:var(--gold2);background:rgba(199,150,63,.12)}
+.htabs button b{display:block;font-weight:500}.htabs button small{color:var(--mute);font-size:11.5px}
+.pane{display:none}.pane.on{display:block;animation:fi .5s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:rgba(246,239,229,.04);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card .ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}.card .ch h3{flex:1;margin:0}
+.kpi small{color:var(--mute);font-size:12px;display:block}.kpi b{font-family:'Cormorant Garamond';font-size:34px;font-weight:600;display:block;line-height:1.1}.kpi em{font-style:normal;font-size:12px;color:#a9d68f}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.li .sp{flex:1}.li b{font-weight:500;display:block}.li small{color:var(--mute);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--mute);font-weight:400;font-size:12px;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid var(--line)}
+/* phone */
+.phwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
+.phone{width:330px;height:680px;border-radius:46px;background:#0e0b09;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(246,239,229,.12);position:relative}
+.scr{width:100%;height:100%;border-radius:36px;background:var(--cream);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.scr .sb{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:600}
+.scr .bdy{flex:1;overflow-y:auto;padding:4px 16px 16px;scrollbar-width:none}.scr .bdy::-webkit-scrollbar{display:none}
+.scr .tb{height:66px;flex:none;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #e3d6c3;background:#fbf7f1;font-size:10.5px}
+.scr .tb button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8d7d6c}.scr .tb button.on{color:var(--green)}
+.scr h4{font-family:'Cormorant Garamond';font-size:26px;margin:6px 0 10px;font-weight:600}
+.scr .pc{border-radius:18px;overflow:hidden;background:#fff;border:1px solid #eadfcf;margin-bottom:10px;cursor:pointer}
+.scr .pc .im{height:92px;position:relative}
+.scr .pc .im.ph.miss::after{content:'';display:none}
+.scr .pc .t{padding:9px 12px}.scr .pc b{font-weight:600;font-size:13px;display:block}.scr .pc small{color:#7a6b5c;font-size:11.5px}
+.scr .seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.scr .seg button{flex:none;height:30px;padding:0 12px;border-radius:15px;border:1px solid #dccdb8;font-size:12px}
+.scr .seg button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.scr .pbtn{width:100%;height:46px;border-radius:23px;background:var(--green);color:#fff;font-weight:500;margin-top:8px}
+.scr .row2{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eadfcf;font-size:13px}
+.scr .slot{display:inline-flex;margin:0 6px 6px 0;padding:7px 11px;border-radius:12px;border:1px solid #dccdb8;font-size:12px;cursor:pointer}
+.scr .slot.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.scr .ok{display:grid;place-items:center;text-align:center;padding:40px 10px}
+.scr .ok i{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:30px;margin:0 auto 14px}
+.side .li b{font-size:13.5px}
+/* console */
+.heat{display:grid;grid-template-columns:120px repeat(12,minmax(0,1fr));gap:3px;font-size:11px}
+.heat span{height:26px;border-radius:5px;display:grid;place-items:center;color:#1c1612;font-weight:500}
+.heat em{font-style:normal;color:var(--mute);display:flex;align-items:center}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.bars i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold2),var(--gold));transition:height .8s}
+.bars span{font-size:10.5px;color:var(--mute)}
+.fx{padding:14px;border-radius:14px;background:rgba(199,150,63,.1);border:1px solid rgba(199,150,63,.3);font-size:14px}
+.fx b{color:var(--gold2);font-weight:500}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--cream);color:var(--ink);padding:10px 18px;border-radius:14px;font-weight:500;opacity:0;transition:all .3s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+ .top{padding:10px 12px}.top .lg{height:28px}.crumb{display:none}
+ .hhead,.g2,.g3,.phwrap{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .phone{width:100%;max-width:340px;margin:0 auto}
+ .heat{grid-template-columns:84px repeat(12,minmax(0,1fr))}
+}
+#land .in>img{display:block}
+.hhead .lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.hhead .lay span{padding:9px 11px;border-radius:12px;background:rgba(246,239,229,.05);border:1px solid var(--line);font-size:11.5px;color:var(--mute);line-height:1.35}
+.hhead .lay b{display:block;color:var(--gold2);font-weight:500;font-size:12px}
+.card .sub,.sub{font-size:12.5px;color:var(--mute);margin:-4px 0 10px}
+.card .note{font-size:11.5px;color:var(--mute);margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.tools{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(199,150,63,.08);border:1px solid rgba(199,150,63,.28)}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.card.area h3{font-size:20px;margin-bottom:6px}.card.area p{font-size:12.5px;margin:0 0 8px;color:var(--cream)}.card.area small{font-size:11.5px;color:var(--gold2);line-height:1.4;display:block}
+.bdg{display:flex;flex-wrap:wrap;gap:5px}.bdg span{padding:5px 10px;border-radius:12px;font-size:11px;background:#2f5a43;color:#fff}.bdg span.off{background:#e8dccb;color:#8d7d6c}
+.card .bdg span.off{background:rgba(246,239,229,.08);color:var(--mute)}
+.scr .tip{background:#f1e7d8;border-radius:14px;padding:10px 12px;font-size:12px;color:#5c4d3e;margin-bottom:10px}.scr .tip b{display:block;color:#2a221c;font-weight:600}
+@media(max-width:900px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.hhead .lay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<!-- landing -->
+<section class="view on" id="land">
+ <div class="bg ph" data-code="w_landing"></div><div class="sh"></div>
+ <div class="in">
+  <img src="logo/tcs_light.png" alt="The Cooking School">
+  <div class="kick">TCS World</div>
+  <h1>One academy, four places to cook.</h1>
+  <p>Teaching studios in the community, a flagship destination, cooking on the road and a Food University, all connected by one digital hub. Walk through each place, step into its rooms and open any point to see the experience.</p>
+  <div class="four"><span class="chip">TCS Studio</span><span class="chip">TCS Flagship</span><span class="chip">TCS Nomad</span><span class="chip">Food University</span><span class="chip o">Digital hub</span></div>
+  <button class="cta big" id="enter">Enter TCS World <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+ </div>
+</section>
+
+<!-- world -->
+<section class="view" id="world">
+ <svg id="wsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id="wg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#4a3a2c"/><stop offset="1" stop-color="#1c1612"/></radialGradient></defs>
+  <rect width="1600" height="900" fill="url(#wg)"/>
+  <g fill="none" stroke="rgba(227,189,116,.35)" stroke-width="2" stroke-dasharray="6 10"><path d="M800 450 Q600 330 400 250"/><path d="M800 450 Q1000 330 1200 230"/><path d="M800 450 Q600 590 380 660"/><path d="M800 450 Q1000 590 1230 660"/></g>
+  <g fill="rgba(246,239,229,.06)" stroke="rgba(246,239,229,.12)"><rect x="250" y="150" width="300" height="190" rx="20"/><rect x="1040" y="120" width="330" height="220" rx="20"/><ellipse cx="380" cy="670" rx="210" ry="120"/><rect x="1060" y="560" width="340" height="200" rx="20"/></g>
+  <circle cx="800" cy="450" r="70" fill="rgba(227,189,116,.12)" stroke="rgba(227,189,116,.45)"/>
+ </svg>
+ <div id="wst"><div class="bg ph" data-code="w_world"></div><div class="vig"></div><div id="pins"></div></div>
+ <div class="wcard" id="wcard"></div>
+ <div class="dock" id="wdock"></div>
+</section>
+
+<!-- place -->
+<section class="view" id="place">
+ <div class="stage" id="stage"></div><div class="vig"></div>
+ <div id="hsl"></div>
+ <div class="cap" id="cap"></div>
+ <div class="lvl" id="lvl"><small id="lvS"></small><b id="lvB"></b></div>
+</section>
+
+<!-- hub -->
+<section class="view" id="hub"><div class="wrap" id="hubw"></div></section>
+
+<div class="top" id="top" style="display:none">
+ <img class="lg" src="logo/tcs_light.png" alt="The Cooking School" id="tlogo">
+ <div class="crumb" id="crumb"></div>
+ <span class="sp"></span>
+ <button class="btn gh s" id="tworld"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>World</button>
+ <button class="btn gd s" id="thub"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg>Digital hub</button>
+</div>
+<div class="secw" id="secw" style="display:none"><button id="secB" aria-haspopup="true" aria-expanded="false"><span id="secT"></span><i>▾</i></button><div class="secl" id="secL"></div></div>
+<button class="nbk hide" id="nbk"><span>←</span><b></b></button>
+<div class="phint" id="phint">Select a <span class="pd"></span> point for details · <span class="pa">→</span> to walk to another room</div>
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="pbg" id="pbg"></div>
+ <div class="ppan" id="ppan"><div class="pimg"><i id="pI"></i></div><button class="px" id="pX" aria-label="Close">×</button><div class="pbody" id="pBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
+/* ---------- image slots ---------- */
+const MISS=new Set(),OKI=new Set();
+function paint(el){const c=el.dataset.code;if(!c)return;el.classList.add('ph');
+ if(OKI.has(c)){el.style.backgroundImage='url(img/'+c+'.jpg)';el.classList.remove('miss');return}
+ if(MISS.has(c)){el.classList.add('miss');return}
+ const im=new Image();im.onload=()=>{OKI.add(c);$$('[data-code="'+c+'"]').forEach(paint)};im.onerror=()=>{MISS.add(c);if(c==='w_world')$('#world').classList.add('nomap');$$('[data-code="'+c+'"]').forEach(paint)};im.src='img/'+c+'.jpg';el.classList.add('miss')}
+const paintAll=(r=document)=>$$('[data-code]',r).forEach(paint);
+
+/* ---------- content ---------- */
+const P={
+studio:{n:'TCS Studio',s:'Teaching kitchens in the community',pin:[.275,.43],col:'#4e7d3a',
+ lead:'One or two teaching kitchens in a mall, compound or community, run by TCS to one standard. A partner funds the site; TCS runs everything inside it.',
+ about:{what:['Classes, Kitchen Basics, kids, team-building and private events','Front desk and shop: gift cards, kits, oils and condiments, Club','One fit-out, one menu library, one training plan for every studio'],
+  how:['A partner provides and fits out the site to the TCS studio standard','TCS runs the studio: chefs, menus, booking, quality and marketing','The studio manual (12 chapters) sets the space, kit, roles, menus and checks','Revenue is shared by agreement; every studio runs on the TCS digital hub'],
+  phase:['Phase 3–4: the first partner studio opens after the cash and quality gates','Own kitchens today: District 5, Sky Walk, El Gouna and a seasonal kitchen on the coast']},
+ sc:[
+ {c:'st_ext',l:'Arrival',t:'A cooking studio on your street.',p:'Glass-fronted teaching kitchens in the places people already go: malls, compounds and community streets.',hs:[
+  {l:'Studio formats',t:'Studio formats',p:'One standard, sized to the site.',li:['Studio: 1 teaching kitchen, 12–16 seats','Studio Plus: 2 kitchens, kids corner and shop','Pop-up: a seasonal kitchen with a partner'],by:['TCS']},
+  {l:'Partner model',t:'Partner funds, TCS runs',p:'A partner provides the site and the fit-out; TCS runs the studio to the studio manual.',li:['Site, fit-out and equipment by the partner','Chefs, menus, booking and marketing by TCS','Quality checks every quarter','Model outline only; economics set per deal'],by:['TCS','Partner']}]},
+ {c:'st_front',l:'Front desk & shop',t:'Book, gift and take something home.',p:'The host welcomes guests, checks bookings on the hub and runs the shop: kits, pantry, aprons and gift cards.',hs:[
+  {l:'TCS Kits',t:'TCS Kits',p:'Everything for one recipe, pre-ordered and packed on the rest day.',li:['Ramadan, coast and year-end kits','Co-branded with partner brands','EGP 1,450 a kit; pre-order only'],by:['TCS'],pr:'EGP 1,450'},
+  {l:'Gift cards',t:'Gift a class',p:'Almost one seat in five is a gift. Gift cards are sold at the desk and in the app.',li:['Any class, any studio','Digital or printed','Valid for 12 months'],by:['TCS']},
+  {l:'TCS Club',t:'TCS Club',p:'Membership for people who cook with TCS often.',li:['Member prices and early booking','Monthly tastings and recipes','EGP 450 a month'],by:['TCS'],pr:'EGP 450 / month'}]},
+ {c:'st_class',l:'Evening class',t:'Cook it yourself, with a chef beside you.',p:'Twelve to sixteen seats, a chef leading, everyone cooking and eating what they made.',hs:[
+  {l:'Classes',t:'Cooking classes',p:'Cuisines, techniques and seasonal menus, every evening and weekend.',li:['3 to 4 hours, cook and eat together','12–16 seats a class','EGP 2,850 a seat'],by:['TCS'],pr:'EGP 2,850'},
+  {l:'Kitchen Basics',t:'Kitchen Basics',p:'The intro course, open all year: knife skills, heat, seasoning and five base recipes.',li:['3 sessions','EGP 3,900 for the course','Also online'],by:['TCS'],pr:'EGP 3,900'}]},
+ {c:'st_kids',l:'Kids',t:'Small cooks, real kitchens.',p:'Weekend sessions and holiday camps where children cook safely, with a chef and an assistant at every table.',hs:[
+  {l:'Kids sessions',t:'Kids sessions',p:'Ages 4–12, by age group.',li:['Weekend sessions and birthdays','Summer and mid-year camps','EGP 2,750 a session'],by:['TCS'],pr:'EGP 2,750'}]},
+ {c:'st_team',l:'Team-building',t:'Teams that cook together.',p:'Cook-offs, private classes and dinners for companies, friends and families.',hs:[
+  {l:'Private events',t:'Private events and team-building',p:'The studio for your group, with a menu and a format chosen with the chef.',li:['Team cook-offs and private classes','Birthdays and celebrations','From EGP 3,450 a guest'],by:['TCS'],pr:'From EGP 3,450'}]},
+ {c:'st_boh',l:'Back of house',t:'Behind every class, a system.',p:'Prep, stock and kit packing run on the hub: one schedule, one stock list, one forecast.',hs:[
+  {l:'TCS 2.0',t:'Connected kitchen',p:'Smart scales, probes and connected ovens share data with the hub.',li:['Stock and waste tracked per class','Equipment alerts before a fault','AI feedback on plating and timing (pilot)'],by:['TCS','Roux']},
+  {l:'Kit packing',t:'Kits on the rest day',p:'Kits are packed on the studio’s rest day, so classes never lose a slot.',li:['Pre-orders only, no stock','Packed and dispatched in 48 hours'],by:['TCS']}]},
+ {c:'st_chef',l:'One standard',t:'The same TCS in every studio.',p:'Chefs train at the Flagship and follow one recipe library, so a class tastes the same everywhere.',hs:[
+  {l:'Studio manual',t:'The studio manual',p:'Twelve chapters that make a studio TCS.',li:['Space, kit and layout','Roles, training and hiring','Menus, recipes and costing','Booking, service and quality checks'],by:['TCS']}]}]},
+flagship:{n:'TCS Flagship',s:'The whole academy in one destination',pin:[.77,.37],col:'#c7963f',
+ lead:'The home of TCS: the Academy, TCS Pro, Chef’s Table, the Stage, the Club and a food hall, together in one building that anyone can visit.',
+ about:{what:['TCS Academy: diplomas and certificates','TCS Pro: training, advisory and test kitchen for food businesses','Chef’s Table, the Stage, the Club and the food hall'],
+  how:['A destination partner provides the building; TCS runs the academy and the experiences','Floors are shared by time: classes by day, dinners and shows by night','Every booking, membership and payment runs on the digital hub'],
+  phase:['The flagship opens with partner capital (Phase 4)','Its programmes run today at District 5 and Sky Walk']},
+ sc:[
+ {c:'fl_ext',l:'Arrival',t:'Where the whole of TCS lives.',p:'A landmark for food lovers and food businesses: open from breakfast to the last dinner service.',hs:[
+  {l:'What’s inside',t:'Floor by floor',p:'Ground: food hall and pantry shop. First: Academy and Pro. Second: Chef’s Table, Stage and Club. Roof: terrace.',li:['Food hall, café and pantry shop','Academy kitchens and Pro test kitchen','Chef’s Table, Stage and Club','Roof terrace for events'],by:['TCS']}]},
+ {c:'fl_hall',l:'Market hall',t:'Taste first, then learn.',p:'A market of producers, a café and the TCS pantry: the open door to everything upstairs.',hs:[
+  {l:'Pantry shop',t:'The TCS pantry',p:'Oils, vinegars, condiments, kits and the tools our chefs use.',li:['Own-label oils and condiments','Kits and gift crates','Knives, aprons and cookbooks'],by:['TCS']},
+  {l:'Producers market',t:'Producers market',p:'Small Egyptian producers, chosen by our chefs, with tastings every weekend.',li:['Weekend tastings','Producer talks in the hall'],by:['TCS','Partners']}]},
+ {c:'fl_academy',l:'Academy',t:'Cook as a career.',p:'Diplomas and short courses taught by working chefs, with April and September intakes.',hs:[
+  {l:'TCS Diploma',t:'The TCS Diploma',p:'A professional programme in culinary arts, with a graduation dinner the students cook.',li:['April and September intakes','16 students an intake','EGP 79,500 a programme','Partner certificates where they apply'],by:['TCS Academy'],pr:'EGP 79,500'},
+  {l:'Short courses',t:'Short courses',p:'Pastry, bread, plating and cuisines in four to eight sessions.',li:['Evenings and weekends','Certificate on completion'],by:['TCS Academy']}]},
+ {c:'fl_pro',l:'TCS Pro',t:'Cook for business.',p:'Training, advisory and a test kitchen for restaurants, hotels and food brands.',hs:[
+  {l:'Pro Training',t:'Pro Training',p:'Staff training on site or in our kitchens.',li:['Kitchen and service teams','Food safety and hygiene','EGP 2,150 a trainee-day'],by:['TCS Pro'],pr:'EGP 2,150 / day'},
+  {l:'Pro Advisory',t:'Pro Advisory',p:'Menus, kitchens and operations for new and growing food businesses.',li:['Concept and menu development','Kitchen design and costing','From EGP 180,000 a project'],by:['TCS Pro'],pr:'From EGP 180,000'},
+  {l:'Pro Insights',t:'Pro Insights',p:'Reports and a newsletter on Egypt’s food market.',li:['Quarterly reports','Subscription EGP 12,000 a year'],by:['TCS Pro'],pr:'EGP 12,000 / year'}]},
+ {c:'fl_table',l:'Chef’s Table',t:'An evening at the chef’s counter.',p:'Twelve guests, a tasting menu and the story behind every plate. Once a month, sold out.',hs:[
+  {l:'Chef’s Table',t:'Chef’s Table',p:'A monthly tasting dinner with the head chef.',li:['12 seats, monthly','Seasonal tasting menu','EGP 6,500 a seat'],by:['TCS'],pr:'EGP 6,500'}]},
+ {c:'fl_stage',l:'The Stage',t:'Cooking as a show.',p:'Cook-offs and live shows in front of an audience, filmed for media partners and sponsors.',hs:[
+  {l:'Stage Cook-off',t:'TCS Stage Cook-off',p:'A season of live cook-offs, filmed and shared.',li:['Three seasons a year','Sponsored by food brands','Filmed with our media partner'],by:['TCS','Garnish']}]},
+ {c:'fl_club',l:'The Club',t:'A home for food lovers.',p:'Members meet for tastings, talks and first booking on everything TCS runs.',hs:[
+  {l:'Membership',t:'TCS Club',p:'One membership across every place.',li:['Member prices and early booking','Tastings, talks and the library','EGP 450 a month'],by:['TCS'],pr:'EGP 450 / month'}]},
+ {c:'fl_roof',l:'Roof terrace',t:'Celebrate on the roof.',p:'Graduation dinners, launches and private events under the sky.',hs:[
+  {l:'Events',t:'Events on the roof',p:'For companies, families and brands.',li:['Up to 120 guests','Live-fire cooking','Menus by our chefs'],by:['TCS']}]}]},
+nomad:{n:'TCS Nomad',s:'Cooking beyond our kitchens',pin:[.21,.73],col:'#a4472b',
+ lead:'TCS on the road: fire camps by the sea and in the desert, the coast season, retreats, farm days and classes for visitors, plus TCS in Residence inside partner hotels.',
+ about:{what:['Camps, retreats and live-fire dinners','A seasonal kitchen on the coast with a developer partner','Cook Egypt for visitors, priced in US$','TCS in Residence: programmes in partner hotels'],
+  how:['TCS designs and leads every experience; hosts provide the place','Kits, chefs and menus travel from the TCS kitchens','Booked, paid and reviewed on the digital hub'],
+  phase:['Coast season and Cook Egypt run from 2027','TCS in Residence follows with hotel partners (Phase 3–4)']},
+ sc:[
+ {c:'nm_desert',l:'Fire camp',t:'Dinner around the fire.',p:'Overnight camps in the Western Desert: a chef cooks lamb and bread over coals while guests help and eat under the stars.',hs:[
+  {l:'Desert camps',t:'Desert camps',p:'One night under the stars, cooking with fire.',li:['Fire-cooked dinner and breakfast','Groups of 12–24','Private camps for companies'],by:['TCS','Host partner']}]},
+ {c:'nm_coast',l:'Coast season',t:'Summer cooking by the sea.',p:'A seasonal kitchen on the North Coast with a developer partner: beach fire dinners, family classes and kids camps all summer.',hs:[
+  {l:'Coast kitchen',t:'The coast season',p:'June to September, on the Mediterranean coast.',li:['Family classes and kids camps','Seafood and summer menus','Partner pays the site staff'],by:['TCS','Developer partner']}]},
+ {c:'nm_visitors',l:'Cook Egypt',t:'Egypt, cooked by you.',p:'A class for visitors: koshari, mahshi and the stories behind them, on a rooftop with a view.',hs:[
+  {l:'Cook Egypt',t:'Cook Egypt',p:'The signature class for visitors and hotel guests.',li:['3 hours, cook and eat','Sold on visitor platforms and by hotels','US$ 65 a seat'],by:['TCS'],pr:'US$ 65'}]},
+ {c:'nm_market',l:'Market walk',t:'Start where the ingredients are.',p:'A walk through a traditional market with a chef, before the class.',hs:[
+  {l:'Market walks',t:'Market walks',p:'An add-on to Cook Egypt and private groups.',li:['Spices, bread and produce','90 minutes with a chef'],by:['TCS']}]},
+ {c:'nm_farm',l:'Farm day',t:'Pick it, then cook it.',p:'Harvest days on partner farms, ending with a long lunch under the palms.',hs:[
+  {l:'Farm days',t:'Farm-to-table days',p:'Seasonal days on organic farms.',li:['Harvest with the farmer','Cook and lunch on the farm','Families and groups'],by:['TCS','Farm partner']}]},
+ {c:'nm_retreat',l:'Retreats',t:'Slow down, cook well.',p:'Two- to four-day retreats that join cooking, wellness and rest.',hs:[
+  {l:'Retreats',t:'Cooking retreats',p:'Small groups, set programmes.',li:['2–4 days, all meals cooked together','Wellness, walks and rest','With retreat partners'],by:['TCS','Partner']}]},
+ {c:'nm_camp',l:'Kids camps',t:'A summer outdoors.',p:'Day camps where children cook outdoors, learn about food and play.',hs:[
+  {l:'Summer camps',t:'Kids summer camps',p:'Weekly camps through the summer.',li:['Ages 7–12','Outdoor cooking, gardens and games','Weekly or daily'],by:['TCS']}]},
+ {c:'nm_resort',l:'TCS in Residence',t:'TCS inside your hotel.',p:'TCS programmes run in partner hotels and resorts, for their guests.',hs:[
+  {l:'In Residence',t:'TCS in Residence',p:'A fractional model: the hotel hosts, TCS runs the programme.',li:['Classes and chef’s tables for guests','Staff training through TCS Pro','Model outline only; terms set per partner'],by:['TCS','Hotel partner']}]}]},
+uni:{n:'Food University',s:'Study food, at degree level',pin:[.73,.79],col:'#3f6e73',
+ lead:'The academic home of TCS, built with a licensed university partner: degrees and diplomas in culinary arts, food business and food science, with research and an incubator.',
+ about:{what:['Culinary arts, food business and food science','Research and a sensory lab','An incubator for food start-ups'],
+  how:['A licensed university awards the degrees; TCS designs and teaches the culinary side','Students train in TCS kitchens and on TCS Pro projects','Admissions, learning and records run on the student portal'],
+  phase:['Phase 4: opens with a university partner and partner capital','Global comparables guide the model; terms set with the partner']},
+ sc:[
+ {c:'fu_campus',l:'Campus',t:'A campus built around food.',p:'Kitchens, labs, gardens and lecture halls in one place.',hs:[
+  {l:'Schools',t:'Three schools',p:'One campus, three paths.',li:['Culinary arts','Food business and management','Food science and nutrition'],by:['Food University']}]},
+ {c:'fu_theatre',l:'Demonstration theatre',t:'Learn from the best, up close.',p:'Master classes and lectures with chefs and researchers, filmed for online students.',hs:[
+  {l:'Master classes',t:'Master classes',p:'Guest chefs and industry leaders every month.',li:['Open to students and Club members','Recorded for TCS Online'],by:['Food University']}]},
+ {c:'fu_lab',l:'Food science lab',t:'The science behind the taste.',p:'Food safety, nutrition and product development taught in a working lab.',hs:[
+  {l:'Food science',t:'Food science',p:'Lab work for chefs and product makers.',li:['Food safety and quality','Nutrition and new products'],by:['Food University']}]},
+ {c:'fu_pastry',l:'Pastry & bakery',t:'Precision, by hand.',p:'Specialist diplomas in pastry and bread.',hs:[
+  {l:'Pastry diploma',t:'Pastry and bakery diploma',p:'A specialist path.',li:['Viennoiserie, bread and plated desserts','Internships with partner bakeries'],by:['Food University']}]},
+ {c:'fu_sensory',l:'Sensory lab',t:'How food is judged.',p:'Tasting panels test products for brands and for TCS Pro Insights.',hs:[
+  {l:'Product testing',t:'Product testing',p:'Sensory panels for food brands.',li:['Trained tasting panels','Reports through TCS Pro Insights'],by:['Food University','TCS Pro']}]},
+ {c:'fu_incubator',l:'Incubator',t:'From recipe to product.',p:'Students and founders turn ideas into products, with a test kitchen, mentors and buyers.',hs:[
+  {l:'Incubator',t:'Food start-up incubator',p:'A six-month programme.',li:['Test kitchen and packaging corner','Mentors from TCS Pro','Demo day with buyers'],by:['Food University','Partners']}]},
+ {c:'fu_grad',l:'Graduation',t:'Ready for any kitchen.',p:'Graduates go on to restaurants, hotels, brands and their own businesses.',hs:[
+  {l:'Careers',t:'Careers and alumni',p:'A network across the TCS world.',li:['Placements through TCS Pro clients','Alumni teach in TCS studios'],by:['Food University']}]}]}
+};
+/* ---------- walk-through: rooms, levels, go-to and detail buttons placed on the images ---------- */
+(function(){
+const H=(l,t,p,li,by,pr)=>{const o={l,t,p,li,by};if(pr)o.pr=pr;return o};
+const EX={
+ fl_lobby:{c:'fl_lobby',l:'Entrance hall',t:'Welcome to the Flagship.',p:'The double-height hall where every visit starts: reception, today’s programme and the stair up to the academy floors.',hs:[
+  H('Reception','Reception and bookings','Check in for a class, pick up a kit or book on the spot.',['Check-in with the TCS app','Walk-in bookings when seats are free','Gift cards and Club sign-up'],['TCS']),
+  H('Today','Today at the Flagship','What runs in each room today, live from the hub.',['Classes by day, dinners and shows by night','Live seat counts per session'],['TCS']),
+  H('Club desk','Club desk','Join the Club or upgrade your membership.',['Member prices and early booking','EGP 450 a month'],['TCS'],'EGP 450 / month')]},
+ fl_market:{c:'fl_market',l:'Gourmet market',t:'Take TCS home.',p:'A deli, a bakery and the TCS pantry: the ingredients our chefs use, ready to cook with.',hs:[
+  H('Deli','Deli and cheese counter','Cheeses, cured meats and prepared dishes from the TCS kitchens.',['Cut to order','Tasting on weekends'],['TCS','Producers']),
+  H('Bakery','The bakery','Bread and pastries baked every morning by the pastry team.',['Sourdough, viennoiserie, Egyptian breads','Bread classes upstairs'],['TCS']),
+  H('Pantry','TCS pantry','Own-label oils, vinegars, spices and condiments.',['Own-label range','Gift crates for the season'],['TCS']),
+  H('Meal kits','Meal kits','Ready-to-cook kits with a recipe and a video.',['Weekly menus','Kits from EGP 1,450'],['TCS'],'From EGP 1,450')]},
+ fl_qsr:{c:'fl_qsr',l:'Everyday kitchen',t:'Good food, every day.',p:'A quick-service kitchen on the street side: bowls, wraps and grills made to the same standard as the classes.',hs:[
+  H('Menu','The everyday menu','Fresh bowls, wraps, grilled proteins and Egyptian-inspired dishes.',['Changes with the season','Recipes from the Academy kitchens'],['TCS']),
+  H('Takeaway','Takeaway and delivery','Order ahead in the TCS app or on delivery platforms.',['Collect at the window','Delivery within the district'],['TCS']),
+  H('Dine in','Eat in','A few tables and a window counter for lunch and breakfast.',['Open from 8:00','Club members earn credits'],['TCS'])]},
+ fl_restaurant:{c:'fl_restaurant',l:'Signature restaurant',t:'Egyptian cuisine, reimagined.',p:'The Flagship’s signature restaurant: tasting menus that explore Egypt’s food through its regions, cooked in an open kitchen.',hs:[
+  H('Tasting menu','Seasonal tasting menu','Seven courses from the Nile, the Delta, the desert and the coasts.',['Changes each season','Guest-chef collaborations'],['TCS']),
+  H('Open kitchen','The open kitchen','Chefs cook and plate in full view; Academy graduates train here.',['Research into Egyptian recipes','Placement kitchen for graduates'],['TCS Academy']),
+  H('Book a table','Reservations','Book in the TCS app; Club members first.',['Lunch and dinner','Private buy-outs'],['TCS'])]},
+ fl_private:{c:'fl_private',l:'Private dining',t:'A table for your occasion.',p:'A private room off the restaurant, with a majlis corner, for family dinners, company dinners and launches.',hs:[
+  H('Private dining','Private dining room','Up to 16 guests with their own chef and menu.',['Menus designed with you','Wine or juice pairing'],['TCS']),
+  H('Majlis corner','The majlis corner','Low seating for coffee and sweets after dinner.',['Arabic coffee and desserts','Gifts to take home'],['TCS'])]},
+ fl_showroom:{c:'fl_showroom',l:'Equipment showroom',t:'Try before you equip.',p:'Professional kitchen equipment on show and in use, with demonstrations, installation and training by TCS chefs.',hs:[
+  H('Ovens','Combi ovens and ranges','Live cooking on the equipment restaurants buy.',['Demonstrations by appointment','Sized to your menu'],['TCS Pro','Brand partners']),
+  H('Live demo','Live demonstrations','Chefs show what each machine does for a real menu.',['Weekly demo days','Booked through TCS Pro'],['TCS Pro']),
+  H('Tools','Knives and tools','Professional tools and smallwares.',['Used in every TCS kitchen','Sold to students and businesses'],['TCS']),
+  H('Training','Installation and training','Set-up and staff training when the equipment is delivered.',['On-site training by TCS chefs','After-sales support with partners'],['TCS Pro','Brand partners'])]},
+ fl_events:{c:'fl_events',l:'Events hall',t:'Launch it here.',p:'A flexible hall with live cooking stations and a screen, for launches, festivals, company events and producer days.',hs:[
+  H('Live stations','Live cooking stations','Three stations that turn any event into a cooking event.',['Chefs from TCS','Filmed by Garnish'],['TCS','Garnish']),
+  H('Launches','Brand launches','Product launches with tastings and content.',['For food brands and partners','Sold through TCS Pro'],['TCS Pro']),
+  H('Producers','Producer days','Local producers taste and sell to guests.',['Monthly','Feeds the gourmet market'],['TCS','Producers']),
+  H('Private hire','Private hire','The hall for weddings, company days and festivals.',['Up to 250 standing','Menus by TCS chefs'],['TCS'])]},
+ fl_gallery:{c:'fl_gallery',l:'Gallery',t:'Watch the academy at work.',p:'The first-floor gallery runs between the Academy and the Pro kitchen, behind glass, so visitors can watch without interrupting.',hs:[
+  H('Guided tour','Guided tours','A 30-minute walk through the building with a chef.',['Daily at 11:00 and 17:00','Free for Club members'],['TCS']),
+  H('Floor guide','Floor guide','What is on each floor.',['Ground: entrance hall, market hall, gourmet market, everyday kitchen, restaurant, the Stage','First: gallery, Academy, Pro kitchen, showroom, events hall','Second: business hub, content studio, Club lounge, Chef’s Table','Roof: terrace and farm'],['TCS'])]},
+ fl_hub:{c:'fl_hub',l:'Business hub',t:'Where food businesses start.',p:'Coworking, private offices and a tasting bar for food entrepreneurs, next to TCS Pro and the test kitchen.',hs:[
+  H('Coworking','Coworking membership','Desks for food founders, consultants and creators.',['Daily, monthly or founding membership','Access to the tasting bar'],['TCS Pro']),
+  H('Offices','Private offices and meeting rooms','Small offices and rooms to book by the hour.',['Meeting rooms in the app','Investor and buyer meetings'],['TCS Pro']),
+  H('Incubator','Food start-up incubator','A six-month programme with mentors and the test kitchen.',['Demo day with buyers and investors','Run with TCS Pro Programmes'],['TCS Pro']),
+  H('Tasting bar','Tasting bar','Founders test products with chefs and members.',['Weekly tasting sessions','Feedback recorded for Pro Insights'],['TCS Pro'])]},
+ fl_content:{c:'fl_content',l:'Content studio',t:'Shot in a real kitchen.',p:'A set kitchen with lights and cameras for food photography, video, recipes and live classes.',hs:[
+  H('Studio hire','Studio hire','By the half-day for brands, creators and restaurants.',['Stylist and chef on request','Booked through TCS Pro Kitchens'],['TCS Pro']),
+  H('Photo & video','Photo and video','Food photography and short videos for menus and launches.',['Produced with Garnish','Delivered in a week'],['TCS','Garnish']),
+  H('Online classes','TCS Online production','Recorded and live classes are filmed here.',['Recorded mini-courses','Live cook-alongs'],['TCS','Garnish'])]},
+ fl_farm:{c:'fl_farm',l:'Rooftop farm',t:'Grown on the roof.',p:'A hydroponic farm that supplies the restaurant, the everyday kitchen and the classes, and teaches people to grow.',hs:[
+  H('Hydroponics','Hydroponic growing','Leafy greens, herbs and microgreens all year.',['Sensors track water and light','Harvested the morning it is used'],['TCS']),
+  H('Harvest','From roof to plate','The chefs plan menus around the harvest.',['Supplies the restaurant and kitchen','Surplus sold to businesses'],['TCS']),
+  H('Workshops','Growing workshops','Learn to grow herbs and greens at home.',['Weekend workshops','Kits to take home'],['TCS'])]},
+ fu_court:{c:'fu_court',l:'Courtyard',t:'The heart of the campus.',p:'An olive courtyard that every building opens onto: lunch, study groups and evening events.',hs:[
+  H('Student life','Student life','Clubs, competitions and events through the year.',['Cooking societies and competitions','Weekly events in the courtyard','Student support on the portal'],['Food University']),
+  H('Events','Campus events','Open days, food festivals and talks open to the public.',['Open days each term','Food festival in spring'],['Food University'])]},
+ fu_atrium:{c:'fu_atrium',l:'Main hall',t:'Everything starts in the main hall.',p:'Student services, the open stair to the library and doors to the theatre and teaching kitchens.',hs:[
+  H('Student services','Student services','Admissions, records and support in one place.',['Admissions and enrolment','Timetables and records on the student portal','Careers and placements desk'],['Food University']),
+  H('Student portal','The student portal','Learning, grades and bookings in one account.',['Course materials and recorded classes','Kitchen and lab bookings','Placement tracking with TCS Pro clients'],['Food University','Roux']),
+  H('Open days','Open days','Visit, cook a short class and meet the lecturers.',['Each term','Booked in the TCS app'],['Food University'])]},
+ fu_library:{c:'fu_library',l:'Library',t:'A library of food.',p:'Cookbooks, research and a digital archive of TCS recipes and recorded classes.',hs:[
+  H('Archive','Culinary archive','Recipes, menus and recorded classes, searchable.',['TCS recipe library','Recorded master classes'],['Food University']),
+  H('Study spaces','Study spaces','Quiet rooms and group tables, booked on the portal.',['Open 8:00 to 22:00 in term'],['Food University'])]},
+ fu_kitchens:{c:'fu_kitchens',l:'Teaching kitchens',t:'Twenty stations, one standard.',p:'Each student cooks at their own station, with cameras that let lecturers review every step.',hs:[
+  H('Culinary degree','Culinary arts degree','Degree-level culinary training with a licensed university partner.',['Practical and theory each term','Placements in partner kitchens','Model outline only; terms set with the partner'],['Food University']),
+  H('Practical exams','Practical exams','Timed exams, recorded and marked on the portal.',['Station cameras for review','Feedback within 48 hours'],['Food University'])]},
+ fu_garden:{c:'fu_garden',l:'Greenhouses',t:'Grown on campus.',p:'Greenhouses and a kitchen garden supply the teaching kitchens and the student restaurant.',hs:[
+  H('Farm to table','Farm to table','Students grow, harvest and cook their own produce.',['Herbs, vegetables and greens all year','Used in classes and the restaurant'],['Food University']),
+  H('Sustainability','Sustainability','Water, waste and energy tracked by sensors.',['Drip and hydroponic growing','Kitchen waste composted on site'],['Food University'])]},
+ fu_dining:{c:'fu_dining',l:'Student restaurant',t:'Lunch, cooked by students.',p:'A restaurant open to the public where students cook and serve under their lecturers.',hs:[
+  H('Public dining','Public dining','Lunch and dinner menus that change each week.',['Open to the public','Booked in the TCS app'],['Food University']),
+  H('Service training','Service training','Front and back of house, both taught here.',['Every student works a service rotation'],['Food University'])]},
+ fu_residence:{c:'fu_residence',l:'Residence',t:'Live where you learn.',p:'Student rooms with shared kitchens, so cooking never stops at the end of class.',hs:[
+  H('Housing','Student housing','Single rooms around shared kitchen-lounges.',['Allocated through the student portal','Model outline only; run with the partner'],['Food University'])]}
+};
+const XH={fl_ext:[H('Market stalls','Weekend market','Producers set up in the forecourt every weekend.',['Friday and Saturday mornings','Tastings with TCS chefs'],['TCS','Partners']),H('Getting here','Getting here','A 2,500 m² east & west destination, open from breakfast to late.',['Parking and drop-off at the forecourt','Open 8:00 to midnight'],['TCS'])],
+ fl_hall:[H('Café','The café','Breakfast, lunch and coffee from the TCS kitchens.',['Open from 8:00','Dishes from current classes'],['TCS']),H('Gift cards','Gift cards','Any class, dinner or membership as a gift.',['Sent by the TCS app','Valid for 12 months'],['TCS'])],
+ fl_academy:[H('Instructors','Our instructors','Working chefs who teach.',['Trained to the TCS standard','Industry guest chefs each term'],['TCS Academy'])],
+ fl_table:[H('Tonight','Tonight’s menu','Seven courses from the season.',['Wine or juice pairing','Dietary needs on booking'],['TCS'])],
+ fl_club:[H('Tastings','Member tastings','Oil, cheese and coffee tastings each week.',['Free for members'],['TCS'])],
+ fl_stage:[H('Audience','Watch live','Seats for 60 at every show and cook-off.',['Tickets in the app','Club members first'],['TCS'])],
+ fl_roof:[H('Graduation','Graduation dinners','The diploma class cooks for families on the roof.',['Twice a year'],['TCS Academy']),H('Live fire','Live-fire station','A grill station for dinners and events.',['Season menus','Up to 120 guests'],['TCS'])],
+ fu_campus:[H('Admissions','Admissions','Apply online through the student portal.',['Two intakes a year','Interview and practical day'],['Food University']),H('The model','How the model works','A licensed university partner awards degrees; TCS designs and teaches the culinary side.',['Global comparables guide the model','Partner capital; terms set with the partner'],['Food University'])],
+ st_class:[H('Team building','Team building and private events','Companies and families book the studio for a cook-off and a shared meal.',['10–40 guests, one price','Weekday evenings and weekends'],['TCS'],'EGP 3,450 a guest')]};
+// level, go-to targets
+const NAV={
+ st_ext:['Outside',[['st_front','Enter the studio']]], st_front:['Front desk',[['st_class','Teaching kitchen'],['st_ext','Back outside']]], st_class:['Teaching kitchen',[['st_chef','Chef’s pass'],['st_kids','Kids’ session'],['st_front','Front desk']]],
+ st_kids:['Teaching kitchen',[['st_class','Evening class'],['st_front','Front desk']]], st_boh:['Back of house',[['st_class','Teaching kitchen']]], st_chef:['Teaching kitchen',[['st_boh','Back of house'],['st_class','The class']]],
+ fl_ext:['Outside',[['fl_lobby','Entrance hall'],['fl_qsr','Everyday kitchen'],['fl_roof','Roof terrace']]],
+ fl_lobby:['Ground floor',[['fl_hall','Market hall'],['fl_gallery','Stairs up'],['fl_stage','The Stage'],['fl_ext','Forecourt']]],
+ fl_hall:['Ground floor',[['fl_market','Gourmet market'],['fl_restaurant','Restaurant'],['fl_stage','The Stage'],['fl_gallery','Stairs up'],['fl_lobby','Entrance hall']]],
+ fl_market:['Ground floor',[['fl_hall','Market hall'],['fl_gallery','Stairs up'],['fl_qsr','Everyday kitchen']]],
+ fl_qsr:['Ground floor',[['fl_ext','Forecourt'],['fl_market','Gourmet market']]],
+ fl_restaurant:['Ground floor',[['fl_private','Private dining'],['fl_hall','Market hall']]],
+ fl_private:['Ground floor',[['fl_restaurant','Restaurant']]],
+ fl_stage:['Ground floor',[['fl_hall','Market hall']]],
+ fl_gallery:['First floor',[['fl_academy','Academy kitchen'],['fl_pro','Pro kitchen'],['fl_hub','Stairs up'],['fl_showroom','Showroom'],['fl_lobby','Stairs down']]],
+ fl_academy:['First floor',[['fl_gallery','Gallery']]],
+ fl_pro:['First floor',[['fl_gallery','Gallery'],['fl_showroom','Showroom']]],
+ fl_showroom:['First floor',[['fl_events','Events hall'],['fl_gallery','Gallery']]],
+ fl_events:['First floor',[['fl_ext','Forecourt'],['fl_showroom','Showroom']]],
+ fl_hub:['Second floor',[['fl_content','Content studio'],['fl_club','Club lounge'],['fl_gallery','Stairs down']]],
+ fl_content:['Second floor',[['fl_hub','Business hub']]],
+ fl_club:['Second floor',[['fl_table','Chef’s Table'],['fl_roof','Stairs up'],['fl_hub','Business hub']]],
+ fl_table:['Second floor',[['fl_club','Club lounge']]],
+ fl_roof:['Roof',[['fl_farm','Rooftop farm'],['fl_club','Stairs down']]],
+ fl_farm:['Roof',[['fl_roof','Roof terrace']]],
+ nm_desert:['Western Desert',[]], nm_coast:['North Coast',[]], nm_visitors:['Cairo rooftop',[]], nm_market:['Old Cairo',[]], nm_farm:['Fayoum',[]], nm_retreat:['Oasis',[]], nm_camp:['Garden camp',[]], nm_resort:['Red Sea resort',[]],
+ fu_campus:['Campus · outside',[['fu_court','Courtyard'],['fu_atrium','Main hall'],['fu_garden','Greenhouses']]],
+ fu_court:['Campus · outside',[['fu_atrium','Main hall'],['fu_dining','Student restaurant'],['fu_garden','Greenhouses'],['fu_residence','Residence'],['fu_incubator','Incubator']]],
+ fu_atrium:['Main building',[['fu_theatre','Demonstration theatre'],['fu_library','Library · stairs up'],['fu_kitchens','Teaching kitchens'],['fu_court','Courtyard']]],
+ fu_theatre:['Main building',[['fu_atrium','Main hall']]], fu_library:['Main building',[['fu_atrium','Main hall · stairs down']]],
+ fu_kitchens:['Teaching block',[['fu_pastry','Pastry lab'],['fu_lab','Food science lab'],['fu_atrium','Main hall']]], fu_pastry:['Teaching block',[['fu_kitchens','Teaching kitchens']]],
+ fu_lab:['Teaching block',[['fu_kitchens','Teaching kitchens'],['fu_sensory','Sensory lab']]], fu_sensory:['Teaching block',[['fu_lab','Food science lab']]],
+ fu_incubator:['Innovation building',[['fu_court','Courtyard'],['fu_sensory','Sensory lab']]], fu_garden:['Campus · outside',[['fu_court','Courtyard'],['fu_dining','Student restaurant']]],
+ fu_dining:['Courtyard side',[['fu_court','Courtyard'],['fu_garden','Greenhouses']]], fu_residence:['Residence wing',[['fu_court','Courtyard']]], fu_grad:['Courtyard · event',[['fu_court','Courtyard']]]};
+// positions on the images: hs in order, then go in order (fractions of width, height)
+const POS={
+ st_ext:{hs:[[.5,.52],[.56,.2]],go:[[.66,.62]]},
+ st_front:{hs:[[.85,.3],[.72,.6],[.62,.4]],go:[[.25,.6],[.05,.78]]},
+ st_class:{hs:[[.72,.55],[.36,.62],[.86,.34]],go:[[.5,.42],[.62,.3],[.07,.62]]},
+ st_kids:{hs:[[.55,.62]],go:[[.62,.35],[.15,.48]]},
+ st_boh:{hs:[[.95,.55],[.38,.66]],go:[[.75,.42]]},
+ st_chef:{hs:[[.6,.72]],go:[[.88,.3],[.15,.62]]},
+ fl_ext:{hs:[[.42,.38],[.78,.74],[.18,.86]],go:[[.43,.67],[.62,.64],[.44,.16]]},
+ fl_lobby:{hs:[[.33,.7],[.38,.5],[.56,.76]],go:[[.09,.56],[.67,.42],[.73,.6],[.9,.56]]},
+ fl_hall:{hs:[[.9,.42],[.18,.62],[.47,.68],[.3,.84]],go:[[.83,.62],[.68,.5],[.5,.5],[.2,.5],[.06,.8]]},
+ fl_market:{hs:[[.16,.74],[.84,.66],[.92,.28],[.07,.9]],go:[[.46,.6],[.58,.44],[.05,.56]]},
+ fl_qsr:{hs:[[.28,.74],[.88,.6],[.82,.86]],go:[[.74,.42],[.08,.58]]},
+ fl_restaurant:{hs:[[.76,.6],[.88,.48],[.4,.66]],go:[[.45,.32],[.1,.6]]},
+ fl_private:{hs:[[.5,.66],[.12,.62]],go:[[.4,.3]]},
+ fl_stage:{hs:[[.3,.56],[.56,.48],[.86,.72]],go:[[.72,.47]]},
+ fl_gallery:{hs:[[.56,.6],[.42,.56]],go:[[.2,.56],[.88,.58],[.55,.3],[.72,.44],[.1,.88]]},
+ fl_academy:{hs:[[.65,.66],[.42,.52],[.22,.58]],go:[[.86,.42]]},
+ fl_pro:{hs:[[.28,.56],[.62,.5],[.86,.82]],go:[[.38,.34],[.95,.28]]},
+ fl_showroom:{hs:[[.12,.55],[.24,.62],[.67,.44],[.8,.63]],go:[[.48,.38],[.04,.72]]},
+ fl_events:{hs:[[.48,.62],[.32,.7],[.92,.76],[.68,.64]],go:[[.13,.62],[.95,.36]]},
+ fl_hub:{hs:[[.18,.72],[.47,.4],[.42,.62],[.62,.76]],go:[[.87,.36],[.96,.62],[.3,.52]]},
+ fl_content:{hs:[[.5,.74],[.1,.62],[.33,.6]],go:[[.93,.52]]},
+ fl_club:{hs:[[.6,.56],[.84,.62],[.12,.52],[.9,.8]],go:[[.36,.42],[.68,.28],[.93,.74]]},
+ fl_table:{hs:[[.6,.6],[.42,.82]],go:[[.45,.5]]},
+ fl_roof:{hs:[[.24,.74],[.34,.6],[.48,.62]],go:[[.9,.44],[.18,.52]]},
+ fl_farm:{hs:[[.28,.7],[.34,.44],[.74,.6]],go:[[.37,.26]]},
+ nm_desert:{hs:[[.38,.72]]}, nm_coast:{hs:[[.48,.62]]}, nm_visitors:{hs:[[.3,.64]]}, nm_market:{hs:[[.84,.5]]}, nm_farm:{hs:[[.35,.6]]}, nm_retreat:{hs:[[.75,.5]]}, nm_camp:{hs:[[.25,.56]]}, nm_resort:{hs:[[.4,.6]]}};
+const SEQ={studio:['st_ext','st_front','st_class','st_kids','st_chef','st_boh'],
+ flagship:['fl_ext','fl_lobby','fl_hall','fl_market','fl_qsr','fl_restaurant','fl_private','fl_stage','fl_gallery','fl_academy','fl_pro','fl_showroom','fl_events','fl_hub','fl_content','fl_club','fl_table','fl_roof','fl_farm'],
+ uni:['fu_campus','fu_court','fu_atrium','fu_theatre','fu_library','fu_kitchens','fu_pastry','fu_lab','fu_sensory','fu_incubator','fu_garden','fu_dining','fu_residence','fu_grad']};
+for(const k in P){const by={};P[k].sc.forEach(s=>by[s.c]=s);Object.assign(by,EX);
+ const seq=SEQ[k]||P[k].sc.map(s=>s.c);
+ P[k].sc=seq.map(c=>{const s=by[c];if(XH[c])s.hs=s.hs.concat(XH[c]);const n=NAV[c];if(n){s.fl=n[0];s.go=n[1].map(([to,l])=>({to,l}))}
+  const ps=POS[c];if(ps){(ps.hs||[]).forEach((xy,i)=>{if(s.hs[i]){s.hs[i].x=xy[0];s.hs[i].y=xy[1]}});(ps.go||[]).forEach((xy,i)=>{if(s.go&&s.go[i]){s.go[i].x=xy[0];s.go[i].y=xy[1]}})}
+  return s})}
+})();
+
+/* ---------- copy: the general experience, no prices or figures ---------- */
+(function(){const TX={"A": {"studio": {"lead": "Teaching kitchens inside the places people already visit: malls, compounds and community streets. A partner provides the site; TCS runs everything inside it to one standard.", "what": ["Hands-on cooking classes for adults, families and kids", "Kitchen Basics, team building and private events", "A front desk and shop for kits, pantry products, gift cards and the Club", "The same fit-out, recipes and service in every studio"], "how": ["A partner provides and fits out the site to the TCS studio standard", "TCS runs the studio: chefs, menus, booking, quality and marketing", "The studio manual sets the space, kit, roles, menus and checks", "Every studio runs on the TCS digital hub, so bookings and quality are tracked in one place"], "phase": ["TCS runs its own kitchens today", "Partner studios follow once the first sites prove the standard", "Franchising comes later, after several partner studios are running well"]}, "flagship": {"lead": "The home of TCS: the Academy, TCS Pro, Chef’s Table, the Stage, the Club and a food hall, together in one building that anyone can visit, from breakfast to the last dinner.", "what": ["TCS Academy: diplomas and short courses", "TCS Pro: training, advisory and a test kitchen for food businesses", "A market hall, gourmet market, everyday kitchen and signature restaurant", "Chef’s Table, the Stage, the Club, a business hub and a rooftop farm"], "how": ["A destination partner provides the building; TCS runs the academy and the experiences", "Rooms are shared by time: classes by day, dinners and shows by night", "Every booking, membership and payment runs on the digital hub"], "phase": ["The Flagship opens with partner capital in a later phase", "Its programmes already run today in the TCS kitchens"]}, "nomad": {"lead": "TCS on the road: fire camps in the desert, a summer kitchen on the coast, retreats, farm days, market walks and classes for visitors, plus TCS in Residence inside partner hotels.", "what": ["Desert camps, retreats and live-fire dinners", "A coast seasonal kitchen with a developer partner", "Cook Egypt and market walks for visitors", "Farm days and outdoor kids camps", "TCS in Residence: programmes inside partner hotels"], "how": ["TCS designs and leads every experience; hosts provide the place", "Kits, chefs and menus travel from the TCS kitchens", "Booked, paid and reviewed on the digital hub"], "phase": ["The coast season and Cook Egypt come first", "TCS in Residence follows with hotel partners"]}, "uni": {"lead": "The academic home of TCS, built with a licensed university partner: degrees and diplomas in culinary arts, food business and food science, with research and an incubator.", "what": ["Culinary arts, food business and food science", "Research, a food science lab and a sensory lab", "An incubator for food start-ups", "A student restaurant open to the public"], "how": ["A licensed university awards the degrees; TCS designs and teaches the culinary side", "Students train in TCS kitchens and on TCS Pro projects", "Admissions, learning and records run on the student portal"], "phase": ["Opens in a later phase with a university partner and partner capital", "Global comparables guide the model; terms are set with the partner"]}}, "S": {"st_ext": ["A cooking studio on your street.", "Glass-fronted teaching kitchens that open onto the street, so passers-by can see a class in action and step in to book one.", [["One standard, sized to the site", "Every studio follows the same TCS standard, scaled to the space a partner can offer.", ["A single teaching kitchen for neighbourhood sites", "A larger format with a kids corner and a shop", "Seasonal pop-up kitchens with partners"]], ["Partner provides, TCS runs", "The partner brings the site and the fit-out; TCS brings the chefs, the recipes, the bookings and the brand.", ["Site, fit-out and equipment by the partner", "Chefs, menus, booking and marketing by TCS", "Regular quality checks against the studio manual", "Terms agreed with each partner"]]]], "st_front": ["Book, gift and take something home.", "The host welcomes every guest, checks bookings on the hub and runs a small shop with kits, pantry products, aprons and gift cards.", [["TCS Kits", "Everything for one recipe, measured and packed, with the steps to cook it at home.", ["Seasonal kits for Ramadan, summer and year-end", "Co-branded kits with partner brands", "Pre-ordered in the app or at the desk"]], ["Gift a class", "A class makes a memorable gift; cards are sold at the desk and in the app.", ["Valid for any class at any studio", "Digital or printed cards", "The receiver picks their own date"]], ["TCS Club", "A membership for people who cook with TCS often.", ["Member prices and early booking", "Regular tastings and new recipes", "One membership across every TCS place"]]]], "st_class": ["Cook it yourself, with a chef beside you.", "A small group, a chef leading and everyone cooking at their own station, then sitting down together to eat what they made.", [["Cooking classes", "Cuisines, techniques and seasonal menus, every evening and weekend.", ["Cook, then eat together at the table", "Small groups so the chef reaches everyone", "Recipes sent to the app after class"]], ["Kitchen Basics", "The starter course: knife skills, heat, seasoning and the base recipes everyone needs.", ["A short series of sessions", "Runs all year round", "Also available online"]], ["Team building and private events", "Companies, friends and families book the studio for a cook-off and a shared meal.", ["A format and menu chosen with the host", "Friendly team challenges led by a chef", "Weekday evenings and weekends"]]]], "st_kids": ["Small cooks, real kitchens.", "Weekend sessions and holiday camps where children cook safely, with a chef and an assistant at every table.", [["Kids sessions", "Hands-on sessions planned by age group, with recipes children are proud to take home.", ["Weekend sessions and birthday parties", "Summer and mid-year camps", "Safe tools and close supervision"]]]], "st_chef": ["The same TCS in every studio.", "Chefs train at the Flagship and follow one recipe library, so a class feels and tastes the same in every studio.", [["The studio manual", "The playbook that makes a studio TCS, from the layout to the last check of the day.", ["Space, kit and layout", "Roles, training and hiring", "Menus, recipes and costing", "Booking, service and quality checks"]]]], "st_boh": ["Behind every class, a system.", "Prep, stock and kit packing all run on the hub: one schedule, one stock list and one forecast for every studio.", [["Connected kitchen", "Smart scales, probes and connected ovens share their data with the hub.", ["Stock and waste tracked per class", "Alerts before equipment fails", "AI feedback on plating and timing, in pilot"]], ["Kits on the rest day", "Kits are packed when the studio is closed to classes, so no class ever loses a slot.", ["Made to pre-order, with no stock left over", "Packed and sent out quickly"]]]], "fl_ext": ["Where the whole of TCS lives.", "A landmark for food lovers and food businesses, open from breakfast to the last dinner service, with a forecourt that fills with producers at the weekend.", [["Floor by floor", "Each floor has its own role, so a visit can be a coffee, a class, a dinner or a whole day.", ["Ground: food hall, market, restaurant and the Stage", "First: Academy, Pro kitchen, showroom and events hall", "Second: business hub, content studio, Club and Chef’s Table", "Roof: terrace and farm"]], ["Weekend market", "Producers set up their stalls in the forecourt every weekend.", ["Small Egyptian producers chosen by our chefs", "Tastings and short demos by TCS chefs", "Families welcome"]], ["Getting here", "An east & west destination, easy to reach and open all day.", ["Parking and drop-off at the forecourt", "Open from breakfast until late", "Everything bookable in the TCS app"]]]], "fl_lobby": ["Welcome to the Flagship.", "A double-height hall where every visit starts: reception, today’s programme and the stair up to the academy floors.", [["Reception and bookings", "Check in for a class, pick up a kit or book on the spot.", ["Check-in with the TCS app", "Walk-in bookings when seats are free", "Gift cards and Club sign-up"]], ["Today at the Flagship", "A live board of what is happening in every room today.", ["Classes by day, dinners and shows by night", "Seats left for each session, live from the hub", "Tours and tastings starting soon"]], ["Club desk", "Join the Club or upgrade your membership in a few minutes.", ["Member prices and early booking", "Member tastings and talks", "One membership for every TCS place"]]]], "fl_hall": ["Taste first, then learn.", "A market of producers, a café and the TCS pantry: the open door to everything upstairs.", [["The TCS pantry", "The oils, condiments, kits and tools our chefs use every day.", ["Own-label oils and condiments", "Kits and gift crates", "Knives, aprons and cookbooks"]], ["Producers market", "Small Egyptian producers, chosen by our chefs, with tastings at the weekend.", ["Seasonal produce and artisan goods", "Weekend tastings", "Producer talks in the hall"]], ["The café", "Breakfast, lunch and coffee cooked in the TCS kitchens.", ["Dishes from the current classes", "Fresh bakes from the pastry team", "A relaxed meeting point"]], ["Gift cards", "Any class, dinner or membership, given as a gift.", ["Sent through the TCS app", "Printed cards at the counter", "The receiver chooses the date"]]]], "fl_market": ["Take TCS home.", "A deli, a bakery and the TCS pantry: the ingredients our chefs use, ready for your own kitchen.", [["Deli and cheese counter", "Cheeses, cured meats and prepared dishes from the TCS kitchens.", ["Cut to order", "Weekend tastings", "Advice from the team on what to cook"]], ["The bakery", "Bread and pastries baked every morning by the pastry team.", ["Sourdough, viennoiserie and Egyptian breads", "Seasonal specials", "Bread classes upstairs"]], ["TCS pantry", "Own-label oils, vinegars, spices and condiments.", ["The range used in every class", "Gift crates for the season", "Recipes to go with each product"]], ["Meal kits", "Ready-to-cook kits with a recipe card and a short video.", ["Weekly menus", "Ingredients measured and packed", "Ordered in the app or in store"]]]], "fl_qsr": ["Good food, every day.", "A quick-service kitchen on the street side: bowls, wraps and grills made to the same standard as the classes.", [["The everyday menu", "Fresh bowls, wraps, grilled dishes and Egyptian favourites.", ["Changes with the season", "Recipes from the Academy kitchens", "Healthy, quick and generous"]], ["Takeaway and delivery", "Order ahead in the TCS app or on delivery platforms.", ["Collect at the window", "Delivery nearby", "Club members earn credits"]], ["Eat in", "Tables and a window counter for breakfast and lunch.", ["Quick service", "A view of the kitchen", "Open all day"]]]], "fl_restaurant": ["Egyptian cuisine, reimagined.", "The signature restaurant: tasting menus that travel through Egypt’s regions, cooked in an open kitchen.", [["Seasonal tasting menu", "Courses from the Nile, the Delta, the desert and the coasts.", ["Changes every season", "Guest-chef collaborations", "Stories behind every dish"]], ["The open kitchen", "Chefs cook and plate in full view, and Academy graduates train here.", ["Research into Egyptian recipes", "A placement kitchen for graduates", "Guests can watch every step"]], ["Reservations", "Book a table in the TCS app, with Club members first.", ["Lunch and dinner", "Private buy-outs", "Dietary needs noted on booking"]]]], "fl_private": ["A table for your occasion.", "A private room off the restaurant, with a majlis corner, for family dinners, company dinners and launches.", [["Private dining room", "A room of your own, with a chef and a menu designed for the occasion.", ["Menus designed with you", "Pairings on request", "Family and company celebrations"]], ["The majlis corner", "Low seating for coffee and sweets after dinner.", ["Arabic coffee and desserts", "Gifts to take home", "A calm end to the evening"]]]], "fl_stage": ["Cooking as a show.", "Cook-offs and live shows in front of an audience, filmed for media partners and sponsors.", [["TCS Stage Cook-off", "A season of live cook-offs between chefs, students and guests, filmed and shared.", ["Several seasons a year", "Sponsored by food brands", "Filmed with our media partner"]], ["Watch live", "Tiered seating for every show and cook-off.", ["Tickets in the app", "Club members book first", "Tastings after the show"]]]], "fl_gallery": ["Watch the academy at work.", "A gallery between the Academy and the Pro kitchen, behind glass, so visitors can watch classes without interrupting them.", [["Guided tours", "A walk through the building with a chef, from the kitchens to the roof.", ["Daily tours", "Free for Club members", "School and company groups on request"]], ["Floor guide", "What you will find on each floor.", ["Ground: entrance hall, market hall, gourmet market, everyday kitchen, restaurant and the Stage", "First: gallery, Academy, Pro kitchen, showroom and events hall", "Second: business hub, content studio, Club lounge and Chef’s Table", "Roof: terrace and farm"]]]], "fl_academy": ["Cook as a career.", "Diplomas and short courses taught by working chefs, with regular intakes through the year.", [["The TCS Diploma", "A professional programme in culinary arts that ends with a graduation dinner cooked by the students.", ["Small classes, lots of station time", "Placements in partner kitchens", "Partner certificates where they apply"]], ["Short courses", "Pastry, bread, plating and world cuisines in a few focused sessions.", ["Evenings and weekends", "Certificate on completion", "A first step towards the diploma"]], ["Our instructors", "Working chefs who teach what they do every day.", ["Trained to the TCS standard", "Guest chefs from the industry each term", "Mentoring for every student"]]]], "fl_pro": ["Cook for business.", "Training, advisory and a test kitchen for restaurants, hotels and food brands.", [["Pro Training", "Staff training on site or in our kitchens, built around each business.", ["Kitchen and service teams", "Food safety and hygiene", "Certificates for every trainee"]], ["Pro Advisory", "Help with menus, kitchens and operations for new and growing food businesses.", ["Concept and menu development", "Kitchen design and costing", "Opening support"]], ["Pro Insights", "Research and a newsletter on Egypt’s food market.", ["Regular market reports", "Consumer and trend insight", "Available by subscription"]]]], "fl_showroom": ["Try before you equip.", "Professional kitchen equipment on show and in use, with demonstrations, installation and training by TCS chefs.", [["Combi ovens and ranges", "See the equipment restaurants buy, cooking real dishes.", ["Demonstrations by appointment", "Advice sized to your menu", "Leading brand partners"]], ["Live demonstrations", "Chefs show what each machine can do for a real menu.", ["Regular demo days", "Booked through TCS Pro", "Questions answered by working chefs"]], ["Knives and tools", "Professional tools and smallwares.", ["The tools used in every TCS kitchen", "For students and businesses", "Care and sharpening advice"]], ["Installation and training", "Set-up and staff training when the equipment arrives.", ["On-site training by TCS chefs", "After-sales support with partners", "Recipes written for your equipment"]]]], "fl_events": ["Launch it here.", "A flexible hall with live cooking stations and a big screen, for launches, festivals, company events and producer days.", [["Live cooking stations", "Cooking stations that turn any event into a food event.", ["Chefs from TCS", "Filmed by Garnish", "Guests can cook along"]], ["Brand launches", "Product launches with tastings, demos and content.", ["For food brands and partners", "Arranged through TCS Pro", "Media and guests in one room"]], ["Producer days", "Local producers meet guests, offer tastings and sell their goods.", ["Regular producer days", "Feeds the gourmet market", "Meet the people behind the food"]], ["Private hire", "The hall for celebrations, company days and festivals.", ["Menus by TCS chefs", "Flexible layouts", "Full event support"]]]], "fl_hub": ["Where food businesses start.", "Coworking, private offices and a tasting bar for food entrepreneurs, next to TCS Pro and the test kitchen.", [["Coworking membership", "Desks for food founders, consultants and creators.", ["Daily, monthly or founding membership", "Access to the tasting bar", "A community of food businesses"]], ["Private offices and meeting rooms", "Small offices, and rooms to book by the hour.", ["Meeting rooms in the app", "Investor and buyer meetings", "Close to the test kitchen"]], ["Food start-up incubator", "A programme with mentors, the test kitchen and buyers.", ["Mentors from TCS Pro", "Demo day with buyers and investors", "Run with TCS Pro Programmes"]], ["Tasting bar", "Founders test new products with chefs and members.", ["Regular tasting sessions", "Honest feedback from chefs", "Insight shared through Pro Insights"]]]], "fl_content": ["Shot in a real kitchen.", "A set kitchen with lights and cameras for food photography, video, recipes and live classes.", [["Studio hire", "The set kitchen for brands, creators and restaurants.", ["Stylist and chef on request", "Booked through TCS Pro Kitchens", "Fully equipped and ready to shoot"]], ["Photo and video", "Food photography and short videos for menus and launches.", ["Produced with Garnish", "Styled by TCS chefs", "Ready for social and print"]], ["TCS Online production", "Recorded and live classes are filmed here.", ["Recorded mini-courses", "Live cook-alongs", "Classes for the TCS app"]]]], "fl_club": ["A home for food lovers.", "A members’ lounge for tastings, talks and first booking on everything TCS runs.", [["TCS Club", "One membership across every TCS place.", ["Member prices and early booking", "Tastings, talks and the library", "Invitations to member evenings"]], ["Member tastings", "Oil, cheese and coffee tastings led by our chefs.", ["Regular sessions", "Included for members", "New producers to discover"]], ["Club library", "Cookbooks and food writing to read over a coffee.", ["Curated by the chefs", "Quiet corners", "Members can borrow"]], ["Lounge bar", "Coffee by day and mocktails by night.", ["For members and their guests", "Small plates from the kitchen", "A view over the gallery"]]]], "fl_table": ["An evening at the chef’s counter.", "A small table, a tasting menu and the story behind every plate, served by the chef.", [["Chef’s Table", "A tasting dinner with the head chef at the counter.", ["Small, intimate seating", "Seasonal tasting menu", "The most sought-after evening at TCS"]], ["Tonight’s menu", "Courses built around the season.", ["Pairings on request", "Dietary needs noted on booking", "Every plate explained"]]]], "fl_roof": ["Celebrate on the roof.", "Graduation dinners, launches and private events under the sky.", [["Events on the roof", "For companies, families and brands.", ["Live-fire cooking", "Menus by our chefs", "Sunset and evening events"]], ["Graduation dinners", "The diploma class cooks for their families on the roof.", ["A proud close to every intake", "Families and mentors invited"]], ["Live-fire station", "A grill and fire station for dinners and events.", ["Seasonal menus", "Chefs cooking in front of guests"]]]], "fl_farm": ["Grown on the roof.", "A hydroponic farm that supplies the restaurant, the everyday kitchen and the classes, and teaches people to grow.", [["Hydroponic growing", "Leafy greens, herbs and microgreens all year round.", ["Sensors track water and light", "Harvested the morning they are used", "No soil, little water"]], ["From roof to plate", "The chefs plan menus around what is ready to harvest.", ["Supplies the restaurant and kitchens", "Extra produce sold to businesses", "Seasonal dishes built on the harvest"]], ["Growing workshops", "Learn to grow herbs and greens at home.", ["Weekend workshops", "Kits to take home", "Great for families"]]]], "nm_desert": ["Dinner around the fire.", "Overnight camps in the Western Desert: a chef cooks over coals while guests help, then everyone eats together under the stars.", [["Desert camps", "A night in the desert, cooking with fire.", ["Fire-cooked dinner and breakfast", "Small groups led by a chef", "Private camps for companies and friends"]], ["Cooking with fire", "Lamb, bread and vegetables cooked in the sand and over the coals.", ["Traditional desert techniques", "Everyone takes a turn at the fire", "Stories of Bedouin food"]], ["Stargazing", "After dinner, the fire burns low and the sky takes over.", ["Clear desert skies", "Tea and sweets by the fire"]]]], "nm_coast": ["Summer cooking by the sea.", "A seasonal kitchen on the coast with a developer partner: beach fire dinners, family classes and kids camps all summer.", [["The coast season", "A full summer programme by the sea.", ["Family classes and kids camps", "Seafood and summer menus", "Run with a developer partner"]], ["Beach fire dinners", "Sunset dinners cooked on the beach.", ["Fresh catch of the day", "Long tables on the sand", "For families and groups"]]]], "nm_visitors": ["Egypt, cooked by you.", "A class for visitors on a rooftop with a view: Egyptian classics and the stories behind them.", [["Cook Egypt", "The signature class for visitors and hotel guests.", ["Koshari, mahshi and Egyptian sweets", "Cook, then eat together", "Sold through hotels and visitor platforms"]], ["The rooftop", "A view over the city while you cook.", ["Open-air kitchen", "Sunset sessions"]]]], "nm_market": ["Start where the ingredients are.", "A walk through a traditional market with a chef, choosing what you will cook in the class.", [["Market walks", "An add-on to Cook Egypt and private groups.", ["Spices, bread and fresh produce", "Guided by a TCS chef", "Tastings along the way"]], ["Meet the traders", "Spice sellers, bakers and grocers who have fed the city for generations.", ["Stories behind each ingredient", "How to choose like a chef"]]]], "nm_farm": ["Pick it, then cook it.", "Harvest days on partner farms, ending with a long lunch under the palms.", [["Farm-to-table days", "Seasonal days on organic farms.", ["Harvest with the farmer", "Cook and eat on the farm", "For families and groups"]], ["Long lunch", "A shared table under the trees, cooked from the harvest.", ["Seasonal menu", "Everyone helps in the kitchen"]]]], "nm_retreat": ["Slow down, cook well.", "Short retreats that bring together cooking, wellness and rest in calm places.", [["Cooking retreats", "Small groups with a set programme.", ["All meals cooked together", "Wellness, walks and rest", "Run with retreat partners"]], ["Wellness kitchen", "Light, nourishing cooking you can take home.", ["Seasonal, local ingredients", "Simple recipes for every day"]]]], "nm_camp": ["A summer outdoors.", "Day camps where children cook outdoors, learn where food comes from and play.", [["Kids summer camps", "Camps through the summer, by age group.", ["Outdoor cooking and gardening", "Games and teamwork", "Weekly or daily places"]], ["Garden kitchen", "Children pick what they cook.", ["Herbs and vegetables from the garden", "Safe outdoor cooking"]]]], "nm_resort": ["TCS inside your hotel.", "TCS programmes run in partner hotels and resorts for their guests.", [["TCS in Residence", "The hotel hosts; TCS runs the programme.", ["Classes and chef’s tables for guests", "Staff training through TCS Pro", "Terms set with each partner"]], ["Guest experiences", "Cooking that becomes the memory of the stay.", ["Family classes", "Private dinners", "Seasonal programmes"]]]], "fu_campus": ["A campus built around food.", "Kitchens, labs, greenhouses and lecture halls in one place, built around a shaded courtyard.", [["Three schools", "One campus, three paths into the food world.", ["Culinary arts", "Food business and management", "Food science and nutrition"]], ["Admissions", "Apply online through the student portal.", ["Regular intakes through the year", "Interview and practical day", "Guidance from the admissions team"]], ["How the model works", "A licensed university partner awards the degrees; TCS designs and teaches the culinary side.", ["Global comparables guide the model", "Partner capital", "Terms set with the partner"]]]], "fu_court": ["The heart of the campus.", "An olive courtyard that every building opens onto: lunch, study groups and evening events.", [["Student life", "Clubs, competitions and events through the year.", ["Cooking societies and competitions", "Events in the courtyard", "Student support on the portal"]], ["Campus events", "Open days, food festivals and talks open to the public.", ["Open days each term", "A spring food festival", "Talks with industry guests"]]]], "fu_atrium": ["Everything starts in the main hall.", "Student services, the open stair to the library and doors to the theatre and teaching kitchens.", [["Student services", "Admissions, records and support in one place.", ["Admissions and enrolment", "Timetables and records on the student portal", "Careers and placements desk"]], ["The student portal", "Learning, grades and bookings in one account.", ["Course materials and recorded classes", "Kitchen and lab bookings", "Placement tracking with TCS Pro clients"]], ["Open days", "Visit, cook a short class and meet the lecturers.", ["Each term", "Booked in the TCS app", "Parents welcome"]]]], "fu_theatre": ["Learn from the best, up close.", "Master classes and lectures with chefs and researchers, filmed for online students.", [["Master classes", "Guest chefs and industry leaders on stage.", ["Open to students and Club members", "Recorded for TCS Online", "Questions from the floor"]]]], "fu_library": ["A library of food.", "Cookbooks, research and a digital archive of TCS recipes and recorded classes.", [["Culinary archive", "Recipes, menus and recorded classes, all searchable.", ["The TCS recipe library", "Recorded master classes", "Research papers and journals"]], ["Study spaces", "Quiet rooms and group tables, booked on the portal.", ["Open long hours in term", "Group and silent zones"]]]], "fu_kitchens": ["Every student at their own station.", "Each student cooks at their own station, with cameras that let lecturers review every step.", [["Culinary arts degree", "Degree-level culinary training with a licensed university partner.", ["Practical and theory each term", "Placements in partner kitchens", "Terms set with the partner"]], ["Practical exams", "Timed exams, recorded and marked on the portal.", ["Station cameras for review", "Quick, detailed feedback"]]]], "fu_pastry": ["Precision, by hand.", "Specialist diplomas in pastry and bread, taught in a dedicated lab.", [["Pastry and bakery diploma", "A specialist path for future pastry chefs and bakers.", ["Viennoiserie, bread and plated desserts", "Chocolate and sugar work", "Internships with partner bakeries"]]]], "fu_lab": ["The science behind the taste.", "Food safety, nutrition and product development, taught in a working lab.", [["Food science", "Lab work for chefs and product makers.", ["Food safety and quality", "Nutrition and new products", "Shelf life and packaging"]]]], "fu_sensory": ["How food is judged.", "Tasting panels test products for brands and for TCS Pro Insights.", [["Product testing", "Sensory panels for food brands.", ["Trained tasting panels", "Reports through TCS Pro Insights", "Students learn to judge like professionals"]]]], "fu_incubator": ["From recipe to product.", "Students and founders turn ideas into products, with a test kitchen, mentors and buyers.", [["Food start-up incubator", "A structured programme from idea to launch.", ["Test kitchen and packaging corner", "Mentors from TCS Pro", "Demo day with buyers"]]]], "fu_garden": ["Grown on campus.", "Greenhouses and a kitchen garden supply the teaching kitchens and the student restaurant.", [["Farm to table", "Students grow, harvest and cook their own produce.", ["Herbs, vegetables and greens all year", "Used in classes and the restaurant"]], ["Sustainability", "Water, waste and energy tracked by sensors.", ["Drip and hydroponic growing", "Kitchen waste composted on site"]]]], "fu_dining": ["Lunch, cooked by students.", "A restaurant open to the public where students cook and serve under their lecturers.", [["Public dining", "Menus that change with the curriculum.", ["Open to the public", "Booked in the TCS app", "Honest feedback for the students"]], ["Service training", "Front and back of house, both taught here.", ["Every student works a service rotation", "Real guests, real service"]]]], "fu_residence": ["Live where you learn.", "Student rooms around shared kitchens, so cooking never stops at the end of class.", [["Student housing", "Rooms around shared kitchen-lounges.", ["Allocated through the student portal", "Run with the partner", "A community of cooks"]]]], "fu_grad": ["Ready for any kitchen.", "Graduates go on to restaurants, hotels, brands and their own businesses.", [["Careers and alumni", "A network across the TCS world.", ["Placements through TCS Pro clients", "Alumni teach in TCS studios", "Lifelong access to the Club"]]]]}};
+ for(const k in TX.A){const a=TX.A[k];P[k].lead=a.lead;P[k].about={what:a.what,how:a.how,phase:a.phase}}
+ for(const k in P)P[k].sc.forEach(s=>{const x=TX.S[s.c];if(!x)return;s.t=x[0];s.p=x[1];
+  x[2].forEach((d,i)=>{const h=s.hs[i];if(h){h.t=d[0];h.p=d[1];h.li=d[2];delete h.pr}else s.hs.push({l:d[0],t:d[0],p:d[1],li:d[2],by:['TCS']})});
+  s.hs.forEach(h=>delete h.pr)});
+
+ /* Flagship: the seven business verticals, named as in the founder's Flagship concept */
+ const NM={fl_restaurant:'Signature Gastronomy',fl_qsr:'QSR',fl_hub:'F&B Business Hub',fl_farm:'The Farm',fl_market:'Gourmet Market',fl_showroom:'Equipment & Technology',fl_academy:'Culinary Education'};
+ P.flagship.sc.forEach(s=>{if(NM[s.c])s.l=NM[s.c];(s.go||[]).forEach(g=>{if(NM[g.to]&&!/^Stairs/.test(g.l))g.l=NM[g.to]})});
+ const F=c=>P.flagship.sc.find(s=>s.c===c),add=(c,l,t,p,li,by)=>F(c).hs.push({l,t,p,li,by:by||['TCS']}),hs=(c,l)=>F(c).hs.find(h=>h.l===l);
+ F('fl_academy').t='The Cooking School: culinary education.';F('fl_academy').p='The educational heart of the Flagship: professional diplomas and short courses taught by working chefs, plus classes for everyone who simply loves to cook.';
+ hs('fl_academy','TCS Diploma').li=['Professional culinary and pastry diplomas','Internationally recognised programmes with partner certificates','Placements in partner kitchens','A graduation dinner cooked by the students'];
+ add('fl_academy','Cook for fun','Recreational cooking','Classes for food lovers, families and companies, in the same kitchens as the professionals.',['Evening and weekend cooking classes','Kids and family programmes','Corporate team building']);
+ add('fl_academy','Master classes','International chef master classes','Visiting chefs teach their signature techniques, on stage and at the stations.',['Guest chefs from around the world','Open to students, professionals and Club members','Recorded for TCS Online']);
+ add('fl_academy','Heritage','Egyptian culinary heritage','Programmes that research, record and teach the dishes of Egypt’s regions.',['Recipes collected with home cooks and producers','Courses for chefs and food lovers','Shared with the Signature Gastronomy kitchen']);
+ const R=F('fl_restaurant');R.l='Signature Gastronomy';R.t='Signature Gastronomy.';R.p='A fine-dining restaurant built to Michelin standards, reinterpreting Egypt’s culinary heritage through contemporary gastronomy, led by an internationally experienced executive chef.';
+ add('fl_restaurant','Five food regions','Egypt on a plate','The tasting menu travels through five culinary dimensions of Egypt.',['The Nile · river fish, grains and village cooking','The Delta · rice, ducks, dairy and fresh produce','The Desert · fire, bread, dates and Bedouin cooking','The Coasts · Mediterranean and Red Sea seafood','The Table · Egyptian hospitality, coffee and sweets']);
+ add('fl_restaurant','Executive chef','The kitchen team','An executive chef with international fine-dining experience, supported by Egyptian culinary experts.',['Research and development of Egyptian recipes','Guest-chef collaborations','A training ground for Academy graduates']);
+ const Q=F('fl_qsr');Q.t='QSR: good food, every day.';Q.p='An accessible, high-frequency dining concept on the street side, made to the same quality and standards as the rest of the Flagship.';
+ hs('fl_qsr','Menu').li=['Fresh sandwiches and wraps','Premium burgers and grilled proteins','Healthy bowls and salads','Contemporary Egyptian-inspired dishes'];
+ add('fl_qsr','Central kitchen','Central production','Prep and baking shared with the other kitchens where it makes sense.',['Consistent quality across every outlet','Less waste and faster service']);
+ const M=F('fl_market');M.t='Gourmet Market: take TCS home.';M.p='A curated food market connecting local producers, specialty brands and customers, with the ingredients our chefs use every day.';
+ add('fl_market','Specialty imports','Premium imported ingredients','Specialty ingredients from around the world, chosen by our chefs.',['Cheeses, charcuterie and fine pantry goods','Exclusive TCS products','Advice on how to cook with each one']);
+ hs('fl_market','Pantry').li=['Egyptian artisan products','Spices, oils and condiments','Gift crates for the season'];
+ const E=F('fl_showroom');E.t='Professional Equipment & Technology.';E.p='A commercial platform for the foodservice and hospitality industry: professional equipment on show and in use, with demonstrations, installation, training, technology and after-sales support.';
+ hs('fl_showroom','Ovens').li=['Professional kitchen equipment','Bakery and pastry machinery','Demonstrations by appointment'];
+ add('fl_showroom','Technology','Foodservice technology','Software and connected equipment that run a modern kitchen.',['Kitchen and ordering systems','Connected ovens, probes and scales','Set up with the TCS digital hub']);
+ add('fl_showroom','After-sales','After-sales and technical support','Service that keeps every kitchen running.',['Maintenance and repairs with brand partners','Spare parts and replacements','Refresher training for teams']);
+ const B=F('fl_hub');B.t='F&B Business Hub.';B.p='A business community dedicated to the food and hospitality industry: coworking, offices, an incubator, content studios, consulting and a shared test kitchen.';
+ add('fl_hub','Test kitchen','Shared test kitchen','Founders and businesses cook, test and refine products in a professional kitchen.',['Booked by the hour','Support from TCS chefs','Next to the tasting bar']);
+ add('fl_hub','Consulting','Food business consulting','Advice from TCS Pro for new and growing food businesses.',['Concepts, menus and kitchens','Investor and operator introductions']);
+ const FA=F('fl_farm');FA.t='The Farm: grown on the roof.';
+ const T=hs('fl_lobby','Today');T.l='A day here';T.t='A day at the Flagship';T.p='Something to come for at every hour, with each area feeding the others.';T.li=['Morning · coworking, breakfast, coffee and professional training','Afternoon · classes, business meetings, the Gourmet Market and QSR','Evening · recreational cooking, Signature Gastronomy and the Chef’s Table','Weekends · family experiences, master classes, food events and festivals'];
+ const W=hs('fl_ext','What’s inside');W.t='Seven business verticals';W.p='One building, seven connected businesses, each with its own customers and measured on its own.';W.li=['The Cooking School · culinary education','Signature Gastronomy · fine dining','F&B Business Hub · coworking and entrepreneurship','QSR · contemporary food concepts','The Farm · hydroponic food production','Gourmet Market · specialty food retail','Professional Equipment & Technology · B2B commerce'];
+ const G=hs('fl_gallery','Floor guide');if(G)G.li=['Ground: entrance hall, market hall, Gourmet Market, QSR, Signature Gastronomy and the Stage','First: gallery, Culinary Education, Pro kitchen, Equipment & Technology and events hall','Second: F&B Business Hub, content studio, Club lounge and Chef’s Table','Roof: terrace and The Farm'];
+ const A=P.flagship.about;A.what=['The Cooking School · culinary education','Signature Gastronomy · fine dining','F&B Business Hub · coworking and entrepreneurship','QSR · contemporary food concepts','The Farm · hydroponic food production','Gourmet Market · specialty food retail','Professional Equipment & Technology · B2B commerce'];
+ A.how=['A destination partner provides the building; TCS runs every vertical','Each vertical is measured on its own, with shared back of house, procurement, marketing, finance, people and technology','Rooms are shared by time: classes by day, dinners and shows by night','Every booking, membership and payment runs on the digital hub'];
+ A.phase=['The Flagship opens with partner capital in a later phase','It becomes the blueprint for more campuses, standalone Signature Gastronomy restaurants, F&B hubs, TCS food brands and hospitality management'];
+ P.flagship.lead='Where culinary heritage meets the future of food: seven connected businesses in one destination, from culinary education and fine dining to an F&B business hub, a farm, a market and professional equipment.';
+ /* Nomad: every experience links to the others */
+ const nm=P.nomad.sc;nm.forEach(s=>{s.go=nm.filter(o=>o!==s).map(o=>({to:o.c,l:o.l}))})})();
+window.__P=P;
+const ORDER=['studio','flagship','nomad','uni'];
+const IC={arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',app:'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>'};
+const sv=k=>'<svg class="i" viewBox="0 0 24 24">'+IC[k]+'</svg>';
+
+/* ---------- views ---------- */
+let cur='land',PL=null,SI=0;
+const mob=()=>innerWidth<=760,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+function show(v){if(v!=='place')closeP();$$('.view').forEach(x=>x.classList.toggle('on',x.id===v));cur=v;$('#top').style.display=v==='land'?'none':'flex';
+ $('#tworld').style.display=v==='world'?'none':'';$('#secw').style.display=v==='place'?'':'none';if(v!=='place')$('#nbk').classList.add('hide');$('#secw').classList.remove('open');
+ if(v!=='world'){sel=-1;hideCard()}if(v==='world'){wPan(null,false);setTimeout(()=>$('#world').classList.add('ready'),300);stopTour();if(mob())setTimeout(startTour,900)}else stopTour();crumb()}
+function crumb(){const c=$('#crumb');if(cur==='world')c.innerHTML='<b>TCS World</b>';else if(cur==='hub')c.innerHTML='TCS World <span>›</span> <b>Digital hub</b>';else c.innerHTML=''}
+$('#enter').onclick=()=>show('world');$('#tworld').onclick=()=>show('world');$('#tlogo').onclick=()=>show('land');$('#thub').onclick=()=>openHub('app');
+
+/* ---------- world: pins, dock, place card ---------- */
+const WP=ORDER.map(k=>({k,n:P[k].n,s:P[k].s,x:P[k].pin[0],y:P[k].pin[1],img:P[k].sc[0].c,lead:P[k].lead,li:P[k].about.what.slice(0,3),st:P[k].sc.length+' rooms and settings to walk through',cta:'Enter '+P[k].n}))
+ .concat([{k:'hub',n:'Digital hub',s:'App & Club · Portals · Control',x:.5,y:.555,img:'dg_pavilion',lead:'Two sides, one customer record: customers, students and businesses use the front, and the TCS team runs every place from one control system. Built on Roux, the group’s technology.',li:['TCS app & Club','Portals and Pro Tools','Control system'],st:'Built on Roux, step by step',cta:'Open the digital hub'}]);
+$('#pins').innerHTML=WP.map((p,i)=>'<div class="pin'+(p.x>.62?' left':'')+(p.k==='hub'?' hub':'')+'" data-i="'+i+'" style="left:'+p.x*100+'%;top:'+p.y*100+'%"><button class="pb" aria-label="'+p.n+'"><span class="dot"></span><span class="lab">'+p.n+'<small>'+p.s+'</small></span></button></div>').join('');
+$('#wdock').innerHTML=WP.map((p,i)=>'<button data-i="'+i+'"><i></i>'+p.n+'</button>').join('');
+const WPIN=$$('#pins .pin'),WDB=$$('#wdock button');
+const enterW=i=>{const p=WP[i];if(p.k==='hub')openHub('app');else openPlace(p.k)};
+WPIN.forEach((e,i)=>{const b=e.querySelector('.pb');
+ b.onpointerenter=()=>{if(!mob()){hov=i;showCard(i)}};b.onpointerleave=()=>{if(!mob()){hov=-1;setTimeout(()=>{if(hov<0&&!cardHov&&sel<0)hideCard()},180)}};
+ b.onclick=()=>{stopTour();if(mob()){sel=i;showCard(i)}else enterW(i)}});
+WDB.forEach((b,i)=>{b.onclick=()=>{stopTour();sel=i;showCard(i);const e=WPIN[i];e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}});
+/* ---------- world: summary card for each place, with tabs (as SAL-MV) ---------- */
+const PT={"studio": [["Learn", ["<b>Cooking classes</b> · cuisines, techniques and seasonal menus, cooked and eaten together", "<b>Kitchen Basics</b> · the starter course: knife skills, heat, seasoning and base recipes", "<b>Kids</b> · weekend sessions, birthdays and holiday camps", "<b>Team building</b> · cook-offs and private events for companies, friends and families"]], ["Shop & Club", ["<b>TCS Kits</b> · everything for one recipe, measured, packed and ready to cook", "<b>Gift cards</b> · any class at any studio, digital or printed", "<b>Pantry</b> · own-label oils, condiments, aprons and tools", "<b>TCS Club</b> · member prices, early booking and tastings"]], ["How it works", ["<b>Partner</b> · provides the site and the fit-out to the TCS standard", "<b>TCS</b> · runs the chefs, menus, booking, quality and marketing", "<b>Studio manual</b> · one standard for space, kit, roles, menus and checks", "<b>Digital hub</b> · every booking, payment and review in one place", "<b>Growth</b> · partner studios first, franchising once several are running well"]]], "flagship": [["Seven verticals", ["<b>The Cooking School</b> · culinary and pastry diplomas, recreational classes, kids, team building, master classes and Egyptian heritage", "<b>Signature Gastronomy</b> · fine dining built to Michelin standards, with tasting menus, Chef’s Table and private dining", "<b>F&B Business Hub</b> · coworking, offices, incubator, content studios, consulting and a shared test kitchen", "<b>QSR</b> · sandwiches, burgers, bowls and Egyptian-inspired dishes to eat in, take away or deliver", "<b>The Farm</b> · hydroponic greens and herbs for the kitchens, businesses and workshops", "<b>Gourmet Market</b> · Egyptian artisan products, imported specialties, bakery, meal kits and TCS products", "<b>Professional Equipment & Technology</b> · equipment, demos, installation, training, software and after-sales"]], ["A day here", ["<b>Morning</b> · coworking, breakfast, coffee and professional training", "<b>Afternoon</b> · classes, business meetings, the Gourmet Market and QSR", "<b>Evening</b> · recreational cooking, Signature Gastronomy and the Chef’s Table", "<b>Weekends</b> · family experiences, master classes, food events and festivals"]], ["How it works", ["<b>Destination partner</b> · provides the building and fit-out", "<b>TCS</b> · runs all seven verticals, each measured on its own", "<b>Shared services</b> · back of house, procurement, marketing, finance, people and technology", "<b>Digital hub</b> · one calendar, one customer record, one payment"]], ["Growth", ["<b>Blueprint</b> · the first Flagship becomes the model for more destinations", "<b>Standalone</b> · Signature Gastronomy restaurants and F&B business hubs", "<b>Brands</b> · TCS food products and retail", "<b>Services</b> · culinary consultancy and hospitality management"]]], "nomad": [["Experiences", ["<b>Fire camp</b> · overnight in the Western Desert, cooking over coals", "<b>Coast season</b> · a summer kitchen by the sea with beach fire dinners", "<b>Farm day</b> · harvest on a partner farm, then a long lunch", "<b>Retreats</b> · cooking, wellness and rest in calm places", "<b>Kids camps</b> · outdoor cooking, gardening and games"]], ["For visitors", ["<b>Cook Egypt</b> · Egyptian classics on a rooftop with a view", "<b>Market walk</b> · choose ingredients in a traditional market with a chef", "<b>TCS in Residence</b> · TCS programmes inside partner hotels and resorts"]], ["How it works", ["<b>TCS</b> · designs and leads every experience", "<b>Hosts</b> · provide the place: farms, camps, hotels and developers", "<b>Kits and chefs</b> · travel from the TCS kitchens", "<b>Digital hub</b> · booked, paid and reviewed in the app"]]], "uni": [["Study", ["<b>Culinary arts</b> · degree-level training in professional kitchens", "<b>Food business</b> · management, entrepreneurship and operations", "<b>Food science</b> · nutrition, food safety and product development", "<b>Specialist diplomas</b> · pastry and bakery"]], ["Campus", ["<b>Teaching kitchens</b> · every student at their own station", "<b>Labs</b> · food science and sensory labs", "<b>Library and theatre</b> · a food archive and master classes", "<b>Greenhouses</b> · produce grown for the kitchens", "<b>Student restaurant and residence</b> · cook for the public and live on campus"]], ["How it works", ["<b>University partner</b> · a licensed university awards the degrees", "<b>TCS</b> · designs and teaches the culinary side", "<b>Student portal</b> · admissions, learning and records", "<b>Careers</b> · placements through TCS Pro clients and an incubator for founders"]]], "hub": [["TCS app & Club", ["<b>Website & booking</b> · every class and experience across the four places", "<b>TCS app & Club</b> · a free account for everyone; membership with member prices, early booking and tastings", "<b>TCS Online</b> · recorded courses, live cook-alongs and Pro modules", "<b>Shop</b> · kits, gift cards, pantry and tools", "<b>Progress</b> · recipes, certificates, badges and a suggested next step"]], ["Portals", ["<b>TCS Pro portal</b> · training, advisory projects and Pro Insights for food businesses", "<b>Pro Tools</b> · recipe costing, AI plating feedback and staff assessment, licensed to clients", "<b>Student portal</b> · modules, recorded classes, kitchen bookings, placements and records"]], ["Control system", ["<b>Operations</b> · calendar, stations, rota, kits, purchasing; AI forecast to purchase plan", "<b>Sales & CRM</b> · one customer record, leads, accounts and proposals", "<b>Finance</b> · payments, instalments and revenue share per site", "<b>Quality</b> · feedback, food-safety audits and certificates", "<b>Performance</b> · dashboards, gates and triggers"]], ["TCS 2.0", ["<b>Customer</b> · the Club on today’s platform first, then the app and online library on Roux", "<b>Kitchen</b> · connected ovens, probes, meters, smart scales and AI plating cameras", "<b>Operations</b> · one calendar, AI demand forecast and AI agents", "<b>Data</b> · one record, one P&L, dashboards and Pro Insights data"]]]};
+const WC=$('#wcard');let sel=-1,hov=-1,cardHov=false;
+function showCard(i){const p=WP[i],T=PT[p.k];
+ WC.innerHTML='<div class="tgs"><button class="tg" aria-label="Collapse or expand">–</button><button class="cx" aria-label="Close">×</button></div><div class="cimg" data-code="'+p.img+'"><span>'+p.s+'</span></div><div class="cb"><h3>'+p.n+'</h3><p>'+p.lead+'</p>'+
+  '<div class="ctb">'+T.map((t,k)=>'<button data-i="'+k+'"'+(k?'':' class="on"')+'>'+t[0]+'</button>').join('')+'</div>'+T.map((t,k)=>'<ul class="ctp'+(k?'':' on')+'">'+t[1].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('')+
+  '<button class="cta" id="wgo">'+p.cta+' →</button></div>';
+ paintAll(WC);$('#wgo').onclick=()=>enterW(i);
+ WC.querySelector('.cx').onclick=()=>{sel=-1;hideCard()};WC.querySelector('.tg').onclick=e=>{const m=WC.classList.toggle('min');e.currentTarget.textContent=m?'+':'–'};
+ $$('.ctb button',WC).forEach(b=>b.onclick=()=>{$$('.ctb button',WC).forEach(x=>x.classList.toggle('on',x===b));$$('.ctp',WC).forEach((u,k)=>u.classList.toggle('on',k===+b.dataset.i))});
+ WC.classList.remove('min');WPIN.forEach((q,k)=>q.classList.toggle('on',k===i));WDB.forEach((b,k)=>b.classList.toggle('on',k===i));
+ if(mob()){wPan(p.x);const d=$('#wdock'),b=WDB[i];d.scrollTo({left:b.offsetLeft-(d.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
+ else{const r=WPIN[i].querySelector('.pb').getBoundingClientRect(),cw=WC.offsetWidth||480,ch=WC.offsetHeight||520;let x=p.x>.55?r.left-cw-24:r.right+24,y=cl(r.top+r.height/2-ch/2,76,innerHeight-ch-84);
+  if(x<16||x+cw>innerWidth-16){x=cl(r.left+r.width/2-cw/2,16,innerWidth-cw-16);y=cl(r.top>innerHeight/2?r.top-ch-16:r.bottom+16,76,innerHeight-ch-84)}WC.style.left=x+'px';WC.style.top=y+'px'}
+ WC.classList.add('show')}
+function hideCard(){WC.classList.remove('show','min');WPIN.forEach(q=>q.classList.remove('on'));WDB.forEach(b=>b.classList.remove('on'))}
+WC.onpointerenter=()=>cardHov=true;WC.onpointerleave=()=>{cardHov=false;if(!mob()&&hov<0&&sel<0)setTimeout(()=>{if(hov<0&&!cardHov&&sel<0)hideCard()},180)};
+$('#wst').addEventListener('click',e=>{if(!e.target.closest('.pin')){sel=-1;hideCard()}});
+/* phones, like SAL-MV: on arrival the view glides from place to place and settles on the hub in the middle; a tap on the bar focuses a place, a second tap enters */
+let tour=null,touring=false;
+function focusPlace(i){hideCard();wPan(WP[i].x);WPIN.forEach((q,k)=>{q.classList.remove('pop');q.classList.toggle('on',k===i);if(k===i){void q.offsetWidth;q.classList.add('pop')}});WDB.forEach((b,k)=>b.classList.toggle('on',k===i));
+ const d=$('#wdock'),b=WDB[i];d.scrollTo({left:b.offsetLeft-(d.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
+function stopTour(){clearInterval(tour);touring=false}
+function startTour(){if(cur!=='world')return;const seq=['studio','nomad','flagship','uni','hub'].map(k=>WP.findIndex(p=>p.k===k));let k=0;touring=true;
+ const nx=()=>{if(!touring||cur!=='world'){stopTour();return}if(k>=seq.length){stopTour();return}focusPlace(seq[k++])};nx();tour=setInterval(nx,2200)}
+$('#world').addEventListener('touchstart',e=>{if(touring&&!e.target.closest('.dock'))stopTour()},{passive:true});
+/* phones: the world is wider than the screen; it can be dragged sideways */
+const easeS=t=>-(Math.cos(Math.PI*t)-1)/2;
+let wpx=0,wpT=0,WPA=null;
+const wW=()=>$('#wst').offsetWidth,focusPan=x=>cl(innerWidth/2-x*wW(),innerWidth-wW(),0);
+function wPan(x,anim=true){const st=$('#wst');if(!mob()){WPA=null;st.style.left='';st.style.transform='';return}const t=focusPan(x==null?.42:x);
+ if(anim){WPA={f:wpx,t,t0:performance.now(),d:1500};wpT=t}else{WPA=null;wpx=wpT=t;st.style.left='0px';st.style.transform='translate3d('+wpx+'px,-50%,0)'}}
+(()=>{let d=null;const w=$('#world');w.addEventListener('touchstart',e=>{if(!mob()||e.target.closest('.dock'))return;d={x:e.touches[0].clientX,p:wpT}},{passive:true});
+ w.addEventListener('touchmove',e=>{if(!d)return;WPA=null;wpT=cl(d.p+e.touches[0].clientX-d.x,innerWidth-wW(),0)},{passive:true});
+ w.addEventListener('touchend',()=>{d=null},{passive:true})})();
+
+/* ---------- place: one scene at a time ---------- */
+let LVS=[],capMin=null,HIST=[],BK=null;
+const IMR=3200/1786;
+function openPlace(k,i=0){PL=k;SI=-1;HIST=[];const p=P[k];
+ $('#stage').innerHTML=p.sc.map((s,j)=>'<div class="scn" data-code="'+s.c+'" data-j="'+j+'"></div>').join('');
+ const lv=[...new Set(p.sc.map(s=>s.fl).filter(Boolean))];LVS=lv.length>1&&lv.some(l=>p.sc.filter(s=>s.fl===l).length>1)?lv:[];
+ let last=null;$('#secL').innerHTML=p.sc.map((s,j)=>{let h='';if(LVS.length&&s.fl!==last){last=s.fl;h='<div class="sh2">'+s.fl+'</div>'}return h+'<button data-j="'+j+'"><b>'+String(j+1).padStart(2,'0')+'</b>'+s.l+'</button>'}).join('');
+ $$('#secL button').forEach(b=>b.onclick=()=>{$('#secw').classList.remove('open');go(+b.dataset.j,'jump')});
+ if(capMin===null)capMin=mob();
+ paintAll($('#place'));show('place');scene(i);
+ const ph=$('#phint');ph.innerHTML=mob()?'Drag to look around · tap a <span class="pd"></span> point for details · <span class="pa">→</span> to walk to another room':'Select a <span class="pd"></span> point for details · <span class="pa">→</span> to walk to another room';
+ ph.classList.remove('on');clearTimeout(ph.t);clearTimeout(ph.t0);ph.t0=setTimeout(()=>ph.classList.add('on'),mob()?1400:200);ph.t=setTimeout(()=>ph.classList.remove('on'),mob()?6400:4400)}
+/* image cover box: where the photo actually sits on screen */
+let PX=0,PXT=0;
+function cover(){const st=$('#place'),W=st.clientWidth,H=st.clientHeight;let w,h;if(W/H>IMR){w=W;h=W/IMR}else{h=H;w=H*IMR}return{W,H,w,h,l:(W-w)/2,t:(H-h)/2}}
+function sizeStage(){const st=$('#stage'),c=cover();if(mob())Object.assign(st.style,{left:c.l+'px',top:c.t+'px',width:c.w+'px',height:c.h+'px',right:'auto',bottom:'auto'});else{st.removeAttribute('style');st.style.transform=''}}
+function panScene(){PX=PXT=0;sizeStage();$('#stage').style.transform=$('#hsl').style.transform=''}
+(()=>{let d=null;const st=$('#place');st.addEventListener('touchstart',e=>{if(!mob()||e.touches.length!==1||e.target.closest('.cap,.secw,.nbk,.pin,#pop,.top'))return;d={x:e.touches[0].clientX,p:PXT}},{passive:true});
+ st.addEventListener('touchmove',e=>{if(!d)return;const c=cover(),lim=(c.w-c.W)/2;PXT=cl(d.p+e.touches[0].clientX-d.x,-lim,lim)},{passive:true});
+ st.addEventListener('touchend',()=>{d=null},{passive:true})})();
+/* one frame loop drives both pans: eased glides and a soft follow behind the finger */
+(function loop(now){requestAnimationFrame(loop);
+ if(cur==='world'&&mob()){if(WPA){const q=Math.min(1,(now-WPA.t0)/WPA.d);wpx=WPA.f+(WPA.t-WPA.f)*easeS(q);if(q>=1)WPA=null}else wpx+=(wpT-wpx)*.12;
+  const st=$('#wst');st.style.left='0px';st.style.transform='translate3d('+wpx.toFixed(2)+'px,-50%,0)'}
+ if(cur==='place'&&mob()&&Math.abs(PXT-PX)>.1){PX+=(PXT-PX)*.12;const tf='translate3d('+PX.toFixed(2)+'px,0,0)';$('#stage').style.transform=tf;$('#hsl').style.transform=tf}})(performance.now());
+function fitPins(){layPins(null);const r=placeCap();if(r)layPins([r[0]-10,r[1]-10,r[2]+10,r[3]+10])}
+function layPins(ex){const c=cover(),hl=$('#hsl');Object.assign(hl.style,{left:'0px',top:'0px',width:c.W+'px',height:c.H+'px'});
+ const placed=[],m=14,top=mob()?112:(BK?116:74),bot=c.H-(mob()?70:104);
+ $$('#hsl .pin').forEach(e=>{let x=c.l+(+e.dataset.x)*c.w,y=c.t+(+e.dataset.y)*c.h;const xmin=mob()?c.l:0,xmax=mob()?c.l+c.w:c.W;const off=x<xmin-40||x>xmax+40||y<top-40||y>bot+60;e.classList.toggle('off',off);if(off)return;
+  e.classList.toggle('left',x>c.W*.64);e.classList.toggle('dn',y<260);e.style.left=x+'px';e.style.top=y+'px';
+  const pb=e.querySelector('.pb'),lw=pb.offsetWidth,left=e.classList.contains('left');
+  x=left?cl(x,xmin+lw-19+m,xmax-19-m):cl(x,xmin+19+m,xmax-lw+19-m);y=cl(y,top+19,bot-19);
+  const box=yy=>left?[x-lw+19,yy-20,x+19,yy+20]:[x-19,yy-20,x+lw-19,yy+20],hit=b=>placed.some(q=>b[0]<q[2]+6&&b[2]>q[0]-6&&b[1]<q[3]+4&&b[3]>q[1]-4);
+  if(ex){const bx=box(y);if(bx[0]<ex[2]&&bx[2]>ex[0]&&bx[1]<ex[3]&&bx[3]>ex[1]){if(!left&&ex[2]+19+lw<c.W-m)x=ex[2]+19;else if(left&&ex[0]-19-lw>m)x=ex[0]-19;else if(!left)x=ex[2]+19}}
+  const hit2=b=>hit(b)||(ex&&b[0]<ex[2]&&b[2]>ex[0]&&b[1]<ex[3]&&b[3]>ex[1]);
+  let yy=y,t=0;while(hit2(box(yy))&&t<16){t++;yy=cl(y+(t%2?1:-1)*38*Math.ceil(t/2),top+19,bot-19)}
+  e.style.left=x+'px';e.style.top=yy+'px';e.classList.toggle('dn',yy<260);placed.push(box(yy))})}
+/* the caption moves to whichever corner covers the fewest points */
+function placeCap(){const cp=$('#cap');if(mob()){cp.style.left=cp.style.top='';return null}
+ const W=innerWidth,H=innerHeight,cw=cp.offsetWidth,ch=cp.offsetHeight,m=Math.max(W*.03,20);
+ const obs=$$('#hsl .pin:not(.off) .pb').map(b=>{const r=b.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]});
+ [$('#lvl'),$('#nbk:not(.hide)')].forEach(e=>{if(e){const r=e.getBoundingClientRect();obs.push([r.left,r.top,r.right,r.bottom])}});
+ const C=[{left:m,top:H-ch-80},{left:m,top:140},{left:W-cw-28,top:80},{left:m,top:(H-ch)/2},{left:W-cw-28,top:(H-ch)/2},{left:W-cw-28,top:H-ch-120}];
+ let best=C[0],bo=1e15;C.forEach((p,j)=>{if(p.top<74)p.top=74;const r=[p.left-24,p.top-16,p.left+cw+24,p.top+ch+16];let o=j*.5;
+  obs.forEach(q=>{const w=Math.min(r[2],q[2])-Math.max(r[0],q[0]),h=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(w>0&&h>0)o+=1e5+w*h});if(o<bo){bo=o;best=p}});
+ cp.style.left=best.left+'px';cp.style.top=best.top+'px';return[best.left,best.top,best.left+cw,best.top+ch]}
+addEventListener('resize',()=>{if(cur==='place'){PX=0;panScene();fitPins()}if(cur==='world'){hideCard();wPan(null,false)}});
+const ARR='<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function go(j,how){const n=P[PL].sc.length;j=(j+n)%n;if(j===SI)return;if(how==='back')HIST.pop();else if(how==='jump')HIST=[];else HIST.push(SI);const pl=$('#place');pl.classList.add('moving');setTimeout(()=>{scene(j);pl.classList.remove('moving')},320)}
+function scene(j){const p=P[PL],s=p.sc[j];SI=j;PX=0;
+ $$('#stage .scn').forEach(x=>x.classList.toggle('on',+x.dataset.j===j));
+/* the way back: the room you came from, or else the link that leads towards the entrance */
+ BK=null;if(PL!=='nomad'&&s.go&&s.go.length){const ix=g=>p.sc.findIndex(x=>x.c===g.to),prev=HIST.length?p.sc[HIST[HIST.length-1]].c:null;
+  BK=s.go.find(g=>g.to===prev)||s.go.filter(g=>ix(g)<j).sort((a,b)=>ix(a)-ix(b))[0]||null}
+ const GO=(s.go||[]).filter(g=>g!==BK);
+ const det=s.hs.map((h,k)=>'<button data-k="'+k+'">'+h.l+'</button>').join(''),nv=GO.map(g=>'<button class="go" data-to="'+g.to+'">'+g.l+'<span class="ar">→</span></button>').join('');
+ $('#cap').innerHTML='<button class="tg ctg" aria-label="Collapse or expand">'+(capMin?'+':'–')+'</button><div class="ct">'+s.l+'</div><div class="kick">'+p.n+(s.fl?' · '+s.fl:'')+'</div><h2>'+s.t+'</h2><p>'+s.p+'</p>'+
+  (nv?'<div class="exl">'+(PL==='nomad'?'Other experiences':'Go to')+'</div><div class="ex nx">'+nv+'</div>':'')+(det?'<div class="exl">Details</div><div class="ex">'+det+'</div>':'')+
+  '<div class="ex apx">'+(j===0?'<button id="abt">'+sv('info')+'About '+p.n+'</button>':'')+'<button id="bk">'+sv('app')+'Book in the app</button></div>';
+ $('#cap').classList.toggle('min',capMin);$('#place').classList.toggle('capmin',capMin);
+ $('#hsl').innerHTML=s.hs.map((h,k)=>h.x!=null?'<div class="pin" data-k="'+k+'" data-x="'+h.x+'" data-y="'+h.y+'"><div class="pv"><i data-code="'+s.c+'" style="background-size:330%;background-position:'+h.x*100+'% '+h.y*100+'%"></i><div><b>'+h.t+'</b><span>Select to explore</span></div></div><button class="pb" aria-label="'+h.l+'"><span class="dot"></span><span class="lab">'+h.l+'</span></button></div>':'').join('')+
+  GO.map(g=>{if(g.x==null)return'';const t=p.sc.find(x=>x.c===g.to);return '<div class="pin go" data-to="'+g.to+'" data-x="'+g.x+'" data-y="'+g.y+'"><div class="pv"><i data-code="'+g.to+'"></i><div><b>'+(t?t.l:g.l)+'</b><span>Go there →</span></div></div><button class="pb" aria-label="Go to '+g.l+'"><span class="dot">'+ARR+'</span><span class="lab">'+g.l+'</span></button></div>'}).join('');
+ paintAll($('#hsl'));
+ $$('#cap .ex button[data-k],#hsl .pin[data-k] .pb').forEach(b=>b.onclick=()=>openP(+b.closest('[data-k]').dataset.k));
+ $$('#cap .ex button[data-to],#hsl .pin.go .pb').forEach(b=>b.onclick=()=>{const t=p.sc.findIndex(x=>x.c===b.closest('[data-to]').dataset.to);if(t>=0)go(t)});
+ const nb=$('#nbk');if(BK){const t=p.sc.find(x=>x.c===BK.to);const bl=/^back/i.test(BK.l)?BK.l:'Back to '+(t?t.l:BK.l),sh=bl.replace(/^Back to /,'');nb.querySelector('b').textContent=mob()?sh.charAt(0).toUpperCase()+sh.slice(1):bl;nb.classList.remove('hide');nb.onclick=()=>{const k=p.sc.findIndex(x=>x.c===BK.to);if(k>=0)go(k,HIST.length&&HIST[HIST.length-1]===k?'back':'jump')}}else nb.classList.add('hide');
+ $('#cap .ctg').onclick=()=>{capMin=!capMin;$('#cap').classList.toggle('min',capMin);$('#place').classList.toggle('capmin',capMin);$('#cap .ctg').textContent=capMin?'+':'–';fitPins()};
+ if($('#abt'))$('#abt').onclick=()=>about(PL);$('#bk').onclick=()=>openHub('app',PL);
+ const b=$('#lvB'),txt=s.fl||s.l;if(b.textContent!==txt){b.classList.add('swap');setTimeout(()=>{b.textContent=txt;b.classList.remove('swap')},220)}
+ $('#lvS').textContent=p.n+(s.fl?' · '+s.l:'');
+
+ $('#secT').innerHTML='<b style="color:var(--gold2);font-weight:400">'+String(j+1).padStart(2,'0')+'</b>&nbsp; '+s.l;$$('#secL button').forEach(x=>x.classList.toggle('on',+x.dataset.j===j));
+ requestAnimationFrame(()=>{panScene();fitPins()});crumb()}
+$('#secB').onclick=e=>{e.stopPropagation();const o=$('#secw').classList.toggle('open');$('#phint').classList.remove('on');$('#secB').setAttribute('aria-expanded',o);if(o){const b=$('#secL button.on');if(b)b.scrollIntoView({block:'nearest'})}};
+document.addEventListener('click',e=>{if(!e.target.closest('#secw'))$('#secw').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(popOpen)closeP();else $('#secw').classList.remove('open')});
+
+/* ---------- pop-up: one panel for every detail ---------- */
+let popOpen=false,PK=0;const pop=$('#pop');
+function popShow(code,pos,html){const im=$('#pI');im.dataset.code=code;im.style.backgroundImage='';im.style.backgroundPosition=pos||'center';paint(im);$('#pBody').innerHTML=html;$('#pBody').scrollTop=0;$('#ppan').scrollTop=0;
+ if(!popOpen){pop.classList.add('open');popOpen=true;setTimeout(()=>$('#pX').focus(),60)}}
+function openP(k){const s=P[PL].sc[SI],h=s.hs[k],n=s.hs.length;PK=k;
+ $$('#hsl .pin[data-k]').forEach(e=>e.classList.toggle('on',+e.dataset.k===k));
+
+ popShow(s.c,h.x!=null?(h.x*100)+'% '+(h.y*100)+'%':'center',
+  '<div class="pst">'+P[PL].n+' · '+s.l+'</div><h3 id="pT">'+h.t+'</h3><p>'+h.p+'</p><ul>'+h.li.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+  (h.pr?'<div class="kv"><div><small>Price</small><b>'+h.pr+'</b></div><div><small>Booked in</small><b>The TCS app</b></div></div>':'')+
+  '<div class="pby"><span>Delivered by</span>'+h.by.map(b=>'<b>'+b+'</b>').join('')+'</div>'+
+  '<div class="pact"><button class="cta" id="pbk">'+sv('app')+'Book in the app</button></div>');
+$('#pbk').onclick=()=>{closeP();openHub('app',PL)}}
+function about(k){const p=P[k],a=p.about;$$('#hsl .pin').forEach(e=>e.classList.remove('on'));
+ popShow(p.sc[0].c,'center','<div class="pst">About</div><h3 id="pT">'+p.n+'</h3><p>'+p.lead+'</p><div class="ctb" id="atb"><button class="on" data-t="what">What it offers</button><button data-t="how">How it works</button><button data-t="phase">When</button></div><div id="atx"></div>'+
+  '<div class="pact"><button class="cta" id="pbk">'+sv('app')+'Book in the app</button></div>');
+ const draw=t=>{$('#atx').innerHTML='<ul class="'+(t==='how'?'steps':'')+'">'+a[t].map(x=>'<li>'+x+'</li>').join('')+'</ul>';$$('#atb button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+ $$('#atb button').forEach(b=>b.onclick=()=>draw(b.dataset.t));draw('what');$('#pbk').onclick=()=>{closeP();openHub('app',k)}}
+function closeP(){if(!popOpen)return;pop.classList.remove('open');popOpen=false;$$('#hsl .pin').forEach(e=>e.classList.remove('on'))}
+$('#pX').onclick=closeP;$('#pbg').onclick=closeP;
+const cdrw=closeP;
+
+/* ---------- digital hub: two sides, one record (as in the Product & Service Plan and TCS 2.0) ---------- */
+const CLS=[
+ {id:1,p:'studio',c:'st_class',t:'Pasta night',w:'TCS Studio',d:'Evening class',sl:['Weekday evening','Weekend lunchtime','Weekend evening']},
+ {id:2,p:'studio',c:'st_class',t:'Kitchen Basics',w:'TCS Studio',d:'Starter course · a short series',sl:['Weekday evenings','Weekend mornings']},
+ {id:3,p:'studio',c:'st_kids',t:'Kids: cookie lab',w:'TCS Studio',d:'Weekend session',sl:['Weekend morning','Holiday camp']},
+ {id:4,p:'flagship',c:'fl_table',t:'Chef’s Table',w:'TCS Flagship',d:'Tasting dinner at the counter',sl:['Next Chef’s Table evening']},
+ {id:5,p:'flagship',c:'fl_academy',t:'TCS Diploma',w:'TCS Flagship · Culinary Education',d:'Applications open',sl:['Spring intake','Autumn intake']},
+ {id:6,p:'nomad',c:'nm_desert',t:'Fire camp dinner',w:'TCS Nomad',d:'Overnight in the desert',sl:['Next camp weekend']},
+ {id:7,p:'nomad',c:'nm_visitors',t:'Cook Egypt',w:'TCS Nomad · rooftop',d:'Class for visitors',sl:['Afternoon class','Sunset class']},
+ {id:8,p:'uni',c:'fu_theatre',t:'Master class: bread',w:'Food University',d:'Guest chef on stage',sl:['Next master class']}];
+const ONL=[['st_chef','Kitchen Basics online','Recorded course · cook along at home'],['fl_content','Egyptian classics','Recorded mini-course'],['fl_academy','Pastry foundations','Recorded mini-course'],['fl_stage','Live cook-along','Live class with a TCS chef'],['fl_pro','Food safety for teams','Pro module']];
+const SHOP=[['st_front','TCS Kits','Everything for one recipe, packed'],['fl_hall','Gift cards','Any class, any place'],['fl_market','TCS pantry','Oils, spices and condiments'],['fl_showroom','Knives and tools','What our chefs use']];
+let HT='app',APP={tab:'home',f:'all',sel:null,slot:null,seats:2,booked:[{t:'Pasta night',w:'TCS Studio',d:'Weekend evening',s:2}]};
+function openHub(t,pl){HT=t;if(pl){APP.f=pl;APP.tab='explore'}renderHub();show('hub')}
+function renderHub(){const tabs=[['app','TCS app & Club','Website, booking, Club, TCS Online, shop'],['portal','Portals','TCS Pro portal and Pro Tools · student portal'],['console','Control system','Operations, sales, finance, quality, performance']];
+ $('#hubw').innerHTML='<div class="hhead"><div><div class="tag">The digital hub</div><h2>Two sides, one customer record.</h2><p>Customers, students and businesses use the front; the TCS team runs every place from one control system. Both read and write the same record. It is built on Roux, the group’s technology, step by step rather than from scratch.</p>'+
+ '<div class="lay">'+[['Customer','Club, app and TCS Online'],['Kitchen','Connected equipment (IoT · AIoT)'],['Operations','One calendar, AI forecast and agents'],['Data','One record, one P&L, dashboards']].map(x=>'<span><b>'+x[0]+'</b>'+x[1]+'</span>').join('')+'</div></div><div class="ph" data-code="dg_pavilion"></div></div>'+
+ '<div class="htabs">'+tabs.map(x=>'<button data-t="'+x[0]+'" class="'+(x[0]===HT?'on':'')+'"><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')+'</div>'+
+ '<div class="pane'+(HT==='app'?' on':'')+'" id="p_app"></div><div class="pane'+(HT==='portal'?' on':'')+'" id="p_portal"></div><div class="pane'+(HT==='console'?' on':'')+'" id="p_console"></div>';
+ $$('.htabs button').forEach(b=>b.onclick=()=>{HT=b.dataset.t;$$('.htabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p_'+HT));if(HT==='console')setTimeout(growBars,60)});
+ appPane();portalPane();consolePane();paintAll($('#hub'));if(HT==='console')setTimeout(growBars,60);$('#hub').scrollTop=0}
+const LI=(a)=>a.map(x=>'<div class="li"><div class="sp"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'+(x[2]?'<span class="chip '+(x[3]||'')+'">'+x[2]+'</span>':'')+'</div>').join('');
+
+/* TCS app & Club */
+function appPane(){$('#p_app').innerHTML='<div class="phwrap"><div class="phone"><div class="scr"><div class="sb"><span>TCS</span><span>●●●</span></div><div class="bdy" id="ab"></div><div class="tb" id="atb2">'+[['home','Home'],['explore','Explore'],['online','Online'],['shop','Shop'],['mine','My TCS']].map(x=>'<button data-t="'+x[0]+'">'+sv('app')+x[1]+'</button>').join('')+'</div></div></div>'+
+ '<div class="side"><div class="card"><div class="ch"><h3>The front: what customers use</h3></div>'+LI([['Website & booking','Every class, event and experience across the four places; seats and payment in a few taps','Everyone'],['TCS app & Club','A free account for everyone; membership for those who want more: member prices, early booking, tastings','Customers'],['TCS Online','Recorded mini-courses, online Kitchen Basics, live cook-alongs and Pro modules','Learners'],['Shop','TCS Kits, gift cards, pantry products and tools','Everyone'],['Progress & next step','Recipes and certificates from every class, progress badges and a personal suggestion for what to cook next','Members'],['Ask TCS','An AI assistant that answers, books and suggests','Everyone']])+
+ '<div class="note">The Club starts on today’s booking platform; the app and the online library follow on Roux.</div></div></div></div>';
+ $$('#atb2 button').forEach(b=>b.onclick=()=>{APP.tab=b.dataset.t;APP.sel=null;appScr()});appScr()}
+function appScr(){const b=$('#ab');$$('#atb2 button').forEach(x=>x.classList.toggle('on',x.dataset.t===APP.tab));
+ const pc=c=>'<div class="pc" data-id="'+c.id+'"><div class="im" data-code="'+c.c+'"></div><div class="t"><b>'+c.t+'</b><small>'+c.w+' · '+c.d+'</small></div></div>';
+ const tile=(x,tag)=>'<div class="pc" style="cursor:default"><div class="im" data-code="'+x[0]+'"></div><div class="t"><b>'+x[1]+'</b><small>'+x[2]+'</small></div></div>';
+ if(APP.sel){const c=CLS.find(x=>x.id===APP.sel);
+  if(APP.done){b.innerHTML='<div class="ok"><div><i>✓</i><h4>You’re booked</h4><p style="font-size:13px;color:#6b5c4d">'+c.t+' · '+APP.slot+'<br>Confirmation and recipe sent to the app</p><button class="pbtn" id="bk2">Back to My TCS</button></div></div>';$('#bk2').onclick=()=>{APP.sel=null;APP.done=0;APP.tab='mine';appScr()};return}
+  b.innerHTML='<button style="font-size:12px;color:#7a6b5c;margin:4px 0" id="bkb">‹ Back</button><div class="pc" style="cursor:default"><div class="im" data-code="'+c.c+'" style="height:140px"></div><div class="t"><b style="font-size:16px">'+c.t+'</b><small>'+c.w+' · '+c.d+'</small></div></div><div style="font-size:12px;color:#7a6b5c;margin:6px 0">Choose a time</div>'+c.sl.map(s=>'<span class="slot'+(APP.slot===s?' on':'')+'">'+s+'</span>').join('')+'<div class="row2"><span>Guests</span><span><button id="sm" style="padding:0 10px">−</button><b>'+APP.seats+'</b><button id="sp" style="padding:0 10px">+</button></span></div><div class="row2"><span>Club benefits</span><span style="color:#2f5a43">Applied</span></div><button class="pbtn" id="pay">'+(APP.slot?'Book and pay':'Choose a time')+'</button>';
+  $('#bkb').onclick=()=>{APP.sel=null;appScr()};$$('#ab .slot').forEach(s=>s.onclick=()=>{APP.slot=s.textContent;appScr()});$('#sm').onclick=()=>{APP.seats=Math.max(1,APP.seats-1);appScr()};$('#sp').onclick=()=>{APP.seats=Math.min(8,APP.seats+1);appScr()};
+  $('#pay').onclick=()=>{if(!APP.slot)return;APP.booked.unshift({t:c.t,w:c.w,d:APP.slot,s:APP.seats});APP.done=1;appScr();toast('Booked · '+c.t)};paintAll(b);return}
+ if(APP.tab==='home')b.innerHTML='<h4>Good evening, Nour</h4><div class="seg">'+['Tonight','This weekend','For kids','Gifts'].map((x,i)=>'<button class="'+(i?'':'on')+'">'+x+'</button>').join('')+'</div><div class="tip"><b>Your next step</b>You loved Pasta night: try Kitchen Basics or fresh pasta online.</div>'+CLS.slice(0,3).map(pc).join('')+'<div style="font-size:12px;color:#7a6b5c;margin:10px 0 6px">Beyond the studio</div>'+CLS.filter(c=>c.p!=='studio').slice(0,3).map(pc).join('');
+ if(APP.tab==='explore'){const L=APP.f==='all'?CLS:CLS.filter(c=>c.p===APP.f);b.innerHTML='<h4>Explore</h4><div class="seg">'+[['all','All'],...ORDER.map(k=>[k,P[k].n.replace('TCS ','')])].map(x=>'<button data-f="'+x[0]+'" class="'+(APP.f===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div>'+L.map(pc).join('');$$('#ab .seg button').forEach(x=>x.onclick=()=>{APP.f=x.dataset.f;appScr()})}
+ if(APP.tab==='online')b.innerHTML='<h4>TCS Online</h4><div class="seg"><button class="on">Courses</button><button>Live</button><button>Pro modules</button></div>'+ONL.map(x=>tile(x)).join('');
+ if(APP.tab==='shop')b.innerHTML='<h4>Shop</h4><div class="seg"><button class="on">Kits</button><button>Gifts</button><button>Pantry</button><button>Tools</button></div>'+SHOP.map(x=>tile(x)).join('');
+ if(APP.tab==='mine')b.innerHTML='<h4>My TCS</h4><div class="pc" style="cursor:default;background:#2a221c;color:#f6efe5;padding:16px"><small style="color:#e3bd74">TCS Club member</small><b style="font-size:20px;color:#f6efe5;margin:6px 0">Nour Hassan</b><small style="color:#d8ccba">Member prices · early booking · tastings</small></div><div style="font-size:12px;color:#7a6b5c">Upcoming</div>'+APP.booked.map(x=>'<div class="row2"><span><b style="font-weight:600">'+x.t+'</b><br><small style="color:#7a6b5c">'+x.w+' · '+x.d+'</small></span><span>›</span></div>').join('')+'<div style="font-size:12px;color:#7a6b5c;margin-top:14px">Progress badges</div><div class="bdg"><span>Knife skills</span><span>Fresh pasta</span><span>Baker</span><span class="off">Pastry</span></div><div style="font-size:12px;color:#7a6b5c;margin-top:12px">Recipes and certificates</div><div class="row2"><span>Kitchen Basics · certificate</span><span>›</span></div><div class="row2"><span>Fresh pasta · recipe card</span><span>›</span></div><div class="row2"><span>Ramadan kit · delivered</span><span>›</span></div>';
+ $$('#ab .pc[data-id]').forEach(x=>x.onclick=()=>{APP.sel=+x.dataset.id;APP.slot=null;APP.seats=2;APP.done=0;appScr()});paintAll(b)}
+
+/* portals */
+function portalPane(){$('#p_portal').innerHTML='<div class="g2"><div class="card"><div class="ch"><h3>TCS Pro portal</h3><span class="chip o">Food businesses</span></div>'+
+ '<div class="sub">For restaurants, hotels and food brands: training, advisory, insights and the Pro Tools software.</div>'+
+ LI([['Pro Training','Book staff courses on site or at TCS; certificates for every trainee','Book','g'],['Pro Advisory','Menu, opening and operations projects, with tastings and reviews','Projects'],['Pro Insights','Market reports and the newsletter on Egypt’s food market','Read']])+
+ '<div class="tools"><div class="tag">Pro Tools · on Roux, licensed to clients</div>'+LI([['Recipe costing','Cost every dish and menu with live ingredient prices'],['AI plating feedback','A camera at the pass scores plating and timing'],['Staff assessment','Skills tracked per cook, with training to close the gaps']])+'</div>'+
+ '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn s gd" id="addt">Request training</button><button class="btn s gh" onclick="">Invoices</button></div></div>'+
+ '<div class="card"><div class="ch"><h3>Student portal</h3><span class="chip g">Academy · Food University</span></div>'+
+ '<div class="sub">For TCS Diploma students and, later, Food University: learning, practice and placements in one account.</div>'+
+ LI([['Module · Sauces and stocks','Assessed by the chef, with feedback','Done','g'],['Module · Fish and shellfish','Practical sessions in progress','Now','o'],['Module · Pastry foundations','Opens next term','Next'],['Placement · TCS Pro client','Arranged through TCS Pro','Planned']])+
+ '<div class="bdg" style="margin-top:12px"><span>Knife skills</span><span>Food safety</span><span>Sauces</span><span class="off">Pastry</span></div>'+
+ '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn s gh" onclick="">Recorded classes</button><button class="btn s gh" onclick="">Kitchen and lab bookings</button><button class="btn s gh" onclick="">Records and certificates</button></div></div></div>';
+ $('#addt').onclick=()=>toast('Training request sent to TCS Pro')}
+
+/* control system */
+const SITES=[['TCS studios','TCS-run','Running','g'],['Coast seasonal kitchen','Developer partner','Summer season','o'],['Resort studio','TCS-run','Next','o'],['Partner studios','Partner capital','Later',''],['TCS Flagship','Destination partner','Later',''],['TCS in Residence','Hotel partners','Later',''],['Food University','University partner','Later','']];
+const S=[1.11,.35,.61,.77,.43,.85,1.43,1.11,1.56,1.12,1.53,1.12],MO=['J','F','M','A','M','J','J','A','S','O','N','D'];
+function consolePane(){
+ const A=[['Operations','Calendar, stations, rota, kits and purchasing','One calendar across every site · AI demand forecast turned into a purchase plan'],['Sales & CRM','One customer record; leads, accounts and proposals','AI agents follow up bookings and enquiries'],['Finance','Payments, instalments and revenue share per site','One P&L and weekly cash'],['Quality','Feedback, food-safety audits and certificates','Chef certification and site audits'],['Performance','Dashboards, gates and triggers','Anonymised data for Pro Insights · AI agents draft reports']];
+ $('#p_console').innerHTML='<div class="sub" style="margin-bottom:14px">The control side: the team runs every place from one system, on the same record the customers use.</div><div class="g5">'+A.map(a=>'<div class="card area"><h3>'+a[0]+'</h3><p>'+a[1]+'</p><small>'+a[2]+'</small></div>').join('')+'</div>'+
+ '<div class="g2" style="margin-top:16px"><div class="card"><div class="ch"><h3>Operations · demand through the year</h3><span class="chip">AI forecast</span></div><div class="fx"><b>Demand</b> = base month × <b>season</b> × <b>ramp-up</b> of each site</div><div style="font-size:12px;color:var(--mute);margin:8px 0 12px">The forecast sets the purchase plan, the rota and the kits, site by site.</div><div class="bars" id="bars">'+S.map((s,i)=>'<div><i data-h="'+(s/1.6*100)+'" style="height:0"></i><span>'+MO[i]+'</span></div>').join('')+'</div></div>'+
+ '<div class="card"><div class="ch"><h3>Places and partners</h3></div><table><thead><tr><th>Place</th><th>Funded by</th><th>Status</th></tr></thead><tbody>'+SITES.map(s=>'<tr><td>'+s[0]+'</td><td style="color:var(--mute)">'+s[1]+'</td><td><span class="chip '+s[3]+'">'+s[2]+'</span></td></tr>').join('')+'</tbody></table><div class="ph" data-code="dg_console" style="height:120px;border-radius:14px;position:relative;margin-top:12px"></div></div></div>'+
+ '<div class="card" style="margin-top:16px"><div class="ch"><h3>Kitchen layer · connected equipment (IoT · AIoT)</h3><span class="chip o">Pilot, then standard in partner studios</span></div><div class="g2"><div>'+LI([['Connected ovens and induction','Recipes load per class; alerts before a fault'],['Temperature probes','Fridges and cold room logged for food safety'],['Energy and water meters','The cost of every session known'],['Smart scales at the pass','Portions and waste measured'],['Cameras with AI plating feedback','Feedback for every guest (Pro Tools)']])+'</div><div class="ph" data-code="dg_iot" style="min-height:220px;border-radius:14px;position:relative"></div></div><div class="note">Kitchen hardware is specified in the studio manual and funded with each partner fit-out.</div></div>'}
+function growBars(){$$('#bars i').forEach(i=>i.style.height=i.dataset.h+'%')}
+
+paintAll();
+}
+</script>
+</body>
+</html>
